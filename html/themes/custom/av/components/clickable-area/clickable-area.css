@@ -1,3 +1,15 @@
 .clickable-area {
   cursor: pointer;
 }
+
+/* The link that expands to the whole area: ink, underlined on hover or focus. */
+.clickable-area [data-expand-click-area] {
+  color: var(--color-ink);
+  text-decoration-line: none;
+}
+
+.clickable-area:hover [data-expand-click-area],
+.clickable-area [data-expand-click-area]:focus-visible {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}

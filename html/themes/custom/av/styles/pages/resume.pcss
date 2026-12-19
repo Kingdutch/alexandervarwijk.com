@@ -20,6 +20,7 @@
 
   @media print {
     header,
+    footer,
     #block-av-local-tasks,
     #block-av-copyrightsociallinks {
       display: none;
@@ -67,18 +68,21 @@
 
     .layout-content {
       margin-top: 2rem;
+      max-width: 56rem;
     }
   }
 
   .layout-content {
     h2 {
-      margin: 0;
-      font-weight: 700;
-      font-size: 1.25rem;
+      margin: 0 0 .25rem;
+      font-size: 1.375rem;
     }
 
     h3 {
       margin: 0;
+      font-family: var(--font-body);
+      font-stretch: 100%;
+      letter-spacing: 0;
       font-weight: 700;
       font-size: inherit;
     }
@@ -119,13 +123,18 @@
         a {
           color: inherit;
           text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+            text-decoration-color: var(--color-link-underline);
+          }
         }
       }
 
       svg {
         display: inline-block;
         margin-right: .25rem;
-        fill: black;
+        fill: currentcolor;
       }
     }
 

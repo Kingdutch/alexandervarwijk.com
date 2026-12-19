@@ -1,7 +1,6 @@
 <?php
 
 use Drupal\av\ComponentLists;
-use Drupal\av\FontPreload;
 
 function av_preprocess_html(array &$variables) {
   // Get current path.
@@ -74,11 +73,33 @@ function _av_render_array_has_code(array $element): bool {
 /**
  * Implements hook_element_info_alter().
  *
- * Lets the design components list posts and talks, see ComponentLists, and
- * preloads their fonts, see FontPreload.
+ * Lets the design components list posts and talks, see ComponentLists.
  */
 function av_element_info_alter(array &$info): void {
   if (isset($info['component'])) {
-    array_unshift($info['component']['#pre_render'], [ComponentLists::class, 'preRender'], [FontPreload::class, 'preRender']);
+    array_unshift($info['component']['#pre_render'], [ComponentLists::class, 'preRender']);
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * Preloads the latin subsets of the design's fonts on every page. They use
+ * font-display: swap, and the browser only asks for a font once it has the CSS
+ * and lays out text in it: the first paint uses the fallback font, and the
+ * text changes when the font arrives. Preloading starts their download with
+ * the CSS instead. The URLs must match the ones in styles/base/fonts.css, or
+ * the browser downloads them twice.
+ */
+function av_page_attachments_alter(array &$attachments): void {
+  $theme_path = base_path() . \Drupal::service('extension.list.theme')->getPath('av');
+  foreach (['archivo/archivo-latin-wdth-normal', 'figtree/figtree-latin-wght-normal'] as $font) {
+    $attachments['#attached']['html_head_link'][] = [[
+      'rel' => 'preload',
+      'href' => "$theme_path/fonts/$font.woff2",
+      'as' => 'font',
+      'type' => 'font/woff2',
+      'crossorigin' => 'anonymous',
+    ]];
   }
 }

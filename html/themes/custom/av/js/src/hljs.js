@@ -9,7 +9,7 @@ import shell from 'highlight.js/lib/languages/shell';
 import sql from 'highlight.js/lib/languages/sql';
 import typescript from 'highlight.js/lib/languages/typescript';
 import yaml from 'highlight.js/lib/languages/yaml';
-import 'highlight.js/styles/github.css';
+import 'highlight.js/styles/github-adaptive.css';
 
 (function (Drupal, drupalSettings) {
   Drupal.behaviors.hljs = {
