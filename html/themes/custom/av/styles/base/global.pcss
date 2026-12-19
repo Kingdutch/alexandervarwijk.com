@@ -217,14 +217,29 @@ pre {
   }
 }
 
+#block-av-mainnavigation .menu,
+#block-av-footer .menu {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The Contact pill and the Menu button share an outline. */
+#block-av-mainnavigation a[data-drupal-link-system-path="contact"],
+.nav-toggle {
+  border: 1px solid rgb(255 255 255 / 70%);
+
+  &:hover {
+    border-color: var(--orange);
+  }
+}
+
 #block-av-mainnavigation {
   .menu {
-    display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: var(--s2) var(--s6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
     font-weight: 500;
 
     a {
@@ -241,16 +256,87 @@ pre {
         text-decoration-color: var(--orange);
       }
     }
+
+    /* Contact: an outlined pill, as the last door in the header. */
+    a[data-drupal-link-system-path="contact"] {
+      padding: var(--s2) var(--s4);
+      border-radius: 999px;
+
+      &.is-active {
+        border-color: var(--orange);
+      }
+    }
   }
 }
 
-/* Footer: a quiet band. */
+.nav-toggle {
+  padding: var(--s2) var(--s4);
+  color: inherit;
+  background-color: transparent;
+
+  &[aria-expanded="true"] {
+    border-color: var(--orange);
+  }
+}
+
+/*
+ * Under 760px the menu folds behind the "Menu" button and opens as a panel
+ * below the header. Without JavaScript there is no button, and the menu
+ * stays a plain list.
+ */
+@media (width >= 760px) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+@media (width < 760px) {
+  .layout-container > header {
+    position: relative;
+  }
+
+  #block-av-mainnavigation.has-toggle {
+    .menu {
+      position: absolute;
+      z-index: 10;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: var(--s2) var(--gutter) var(--s5);
+      background-color: var(--color-header-bg);
+      border-bottom: 1px solid var(--color-header-line);
+
+      a,
+      a[data-drupal-link-system-path="contact"] {
+        display: block;
+        padding: var(--s3) 0;
+        border: 0;
+        border-radius: 0;
+        font-size: 1.125rem;
+      }
+    }
+
+    .nav-toggle[aria-expanded="false"] ~ .menu {
+      display: none;
+    }
+  }
+}
+
+/* Footer: a quiet band, the copyright line and the footer menu. */
 .layout-container > footer {
   font-size: var(--step-small);
   color: var(--color-body-2);
   background-color: var(--color-band);
 
   & > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3) var(--s6);
     padding-top: var(--s6);
     padding-bottom: var(--s6);
   }
@@ -262,6 +348,10 @@ pre {
   p:last-child {
     margin-bottom: 0;
   }
+}
+
+#block-av-footer .menu {
+  gap: var(--s2) var(--s5);
 }
 
 /* The reading measure for posts and talks. */

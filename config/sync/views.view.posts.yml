@@ -244,8 +244,8 @@ display:
       path: blog
       menu:
         type: normal
-        title: Posts
-        weight: -49
+        title: Writing
+        weight: 1
         menu_name: main
         parent: ''
     cache_metadata:
