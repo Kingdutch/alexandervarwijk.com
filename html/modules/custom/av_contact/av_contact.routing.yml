@@ -1,0 +1,8 @@
+av_contact.form:
+  path: '/contact'
+  defaults:
+    _form: '\Drupal\av_contact\Form\ContactForm'
+    _title: 'Contact'
+  requirements:
+    # Anyone may write; the form's spam checks and flood control protect it.
+    _access: 'TRUE'

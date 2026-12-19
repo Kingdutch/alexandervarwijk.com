@@ -1,0 +1,6 @@
+form:
+  js:
+    js/contact.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

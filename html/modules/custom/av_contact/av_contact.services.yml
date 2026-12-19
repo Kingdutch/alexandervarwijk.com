@@ -1,0 +1,5 @@
+services:
+  Drupal\av_contact\Twig\ContactFormExtension:
+    autowire: true
+    tags:
+      - { name: twig.extension }

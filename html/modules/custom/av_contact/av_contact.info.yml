@@ -1,0 +1,5 @@
+name: AV Contact
+description: A contact form that emails the site owner, with cookie-free spam checks and nothing stored.
+type: module
+package: Custom
+core_version_requirement: ^11 || ^12
