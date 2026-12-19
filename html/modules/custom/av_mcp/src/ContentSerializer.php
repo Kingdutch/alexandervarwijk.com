@@ -23,6 +23,11 @@ final class ContentSerializer {
    */
   private const IGNORED_FIELD_TYPES = ['yoast_seo'];
 
+  /**
+   * The field of posts and talks that holds their summary.
+   */
+  public const SUMMARY_FIELD = 'field_summary';
+
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
@@ -45,11 +50,14 @@ final class ContentSerializer {
   }
 
   /**
-   * The metadata and all content fields of a node.
+   * The metadata, summary and all other content fields of a node.
    */
   public function serialize(NodeInterface $node, AccountInterface $account): array {
-    return $this->summarize($node) + [
-      'fields' => $this->serializeFields($node, $account),
+    $fields = $this->serializeFields($node, $account);
+    $summary = $fields[self::SUMMARY_FIELD]['values'][0] ?? NULL;
+    unset($fields[self::SUMMARY_FIELD]);
+    return $this->summarize($node) + array_filter(['summary' => $summary]) + [
+      'fields' => $fields,
     ];
   }
 
@@ -91,9 +99,8 @@ final class ContentSerializer {
     $values = [];
     foreach ($items as $item) {
       $values[] = match ($items->getFieldDefinition()->getType()) {
-        'text', 'text_long', 'text_with_summary' => array_filter([
+        'text', 'text_long' => array_filter([
           'value' => $item->value,
-          'summary' => $item->summary ?? NULL,
           'format' => $item->format,
         ]),
         'string', 'string_long' => $item->value,

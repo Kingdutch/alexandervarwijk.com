@@ -1,0 +1,19 @@
+uuid: 67528290-f790-4ad3-aa27-438e9ceeab4c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.talk
+id: node.talk.field_summary
+field_name: field_summary
+entity_type: node
+bundle: talk
+label: Summary
+description: 'A short plain-text summary, shown in listings and as the description for search engines.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

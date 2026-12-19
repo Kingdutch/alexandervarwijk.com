@@ -9,18 +9,19 @@ dependencies:
     - field.field.node.post.field_seo_analysis
     - field.field.node.post.field_seo_description
     - field.field.node.post.field_seo_title
+    - field.field.node.post.field_summary
     - image.style.large
     - node.type.post
   module:
     - media
-    - text_with_summary
+    - text
 id: node.post.teaser
 targetEntityType: node
 bundle: post
 mode: teaser
 content:
   body:
-    type: text_summary_or_trimmed
+    type: text_trimmed
     label: hidden
     settings:
       trim_length: 600
@@ -57,6 +58,13 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   field_seo_analysis: true

@@ -10,14 +10,14 @@ dependencies:
     - node.type.resource
   module:
     - manage_display
-    - text_with_summary
+    - text
 id: node.resource.teaser
 targetEntityType: node
 bundle: resource
 mode: teaser
 content:
   body:
-    type: text_summary_or_trimmed
+    type: text_trimmed
     label: hidden
     settings:
       trim_length: 600

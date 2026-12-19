@@ -8,8 +8,9 @@ can be used as context while writing.
 
 - `list_content`: lists content newest first, optionally filtered by type,
   publication status or a search on title and body.
-- `get_content`: returns a single item by id or URL, including the body HTML,
-  SEO fields and, for Layout Builder pages, the text of the inline blocks.
+- `get_content`: returns a single item by id or URL, including its summary,
+  the body HTML, SEO fields and, for Layout Builder pages, the text of the
+  inline blocks.
 
 Both tools are read-only and use Drupal's node access for the account the
 OAuth token belongs to. Unpublished content is only visible to its author.

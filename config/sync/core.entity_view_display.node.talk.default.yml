@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.talk.field_presenter_notes
     - field.field.node.talk.field_recording
     - field.field.node.talk.field_slides
+    - field.field.node.talk.field_summary
     - field.field.node.talk.field_talk_event
     - field.field.node.talk.field_talk_type
     - node.type.talk
@@ -95,4 +96,5 @@ content:
     region: content
 hidden:
   field_presenter_notes: true
+  field_summary: true
   uid: true

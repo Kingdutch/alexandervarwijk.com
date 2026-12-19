@@ -1,0 +1,19 @@
+uuid: 8c63b00b-b7ed-48b5-bbf9-98c8ce9fa65b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.post
+id: node.post.field_summary
+field_name: field_summary
+entity_type: node
+bundle: post
+label: Summary
+description: 'A short plain-text summary, shown in listings and as the description for search engines. Leave it empty to use the start of the body.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

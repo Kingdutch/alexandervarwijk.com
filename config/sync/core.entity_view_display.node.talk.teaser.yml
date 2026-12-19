@@ -8,19 +8,20 @@ dependencies:
     - field.field.node.talk.field_presenter_notes
     - field.field.node.talk.field_recording
     - field.field.node.talk.field_slides
+    - field.field.node.talk.field_summary
     - field.field.node.talk.field_talk_event
     - field.field.node.talk.field_talk_type
     - node.type.talk
   module:
     - manage_display
-    - text_with_summary
+    - text
 id: node.talk.teaser
 targetEntityType: node
 bundle: talk
 mode: teaser
 content:
   body:
-    type: text_summary_or_trimmed
+    type: text_trimmed
     label: hidden
     settings:
       trim_length: 600
@@ -46,6 +47,13 @@ content:
         description: ''
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
     region: content
   field_talk_event:
     type: entity_reference_label

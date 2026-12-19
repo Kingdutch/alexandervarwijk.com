@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\av_mcp\Plugin\mcp_server\Tool;
 
+use Drupal\av_mcp\ContentSerializer;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Access\AccessResultInterface;
@@ -40,7 +41,7 @@ abstract class DraftToolBase extends ContentToolBase {
     ],
     'summary' => [
       'type' => 'string',
-      'description' => 'A short plain-text summary shown in listings. Not for pages; required for talks.',
+      'description' => 'A short plain-text summary, shown in listings and as the description for search engines. Posts and talks only, required for talks.',
     ],
     'seo_title' => [
       'type' => 'string',
@@ -76,6 +77,7 @@ abstract class DraftToolBase extends ContentToolBase {
    * The field each simple input sets.
    */
   private const FIELDS = [
+    'summary' => ContentSerializer::SUMMARY_FIELD,
     'seo_title' => 'field_seo_title',
     'seo_description' => 'field_seo_description',
     'link' => 'field_link',
@@ -132,17 +134,11 @@ abstract class DraftToolBase extends ContentToolBase {
     if (isset($arguments['title'])) {
       $node->setTitle($arguments['title']);
     }
-    if (isset($arguments['body']) || isset($arguments['summary'])) {
-      $items = $this->field($node, 'body', isset($arguments['body']) ? 'body' : 'summary');
-      if (isset($arguments['summary']) && $items->getFieldDefinition()->getType() !== 'text_with_summary') {
-        throw new ToolCallException(sprintf('A %s has no "summary".', $node->bundle()));
-      }
-      $body = $items->first() ?? $items->appendItem();
-      $body->value = $arguments['body'] ?? $body->value ?? '';
-      if (isset($arguments['summary'])) {
-        $body->summary = $arguments['summary'];
-      }
-      $body->format = self::BODY_FORMAT;
+    if (isset($arguments['body'])) {
+      $this->field($node, 'body', 'body')->setValue([
+        'value' => $arguments['body'],
+        'format' => self::BODY_FORMAT,
+      ]);
     }
     foreach (self::FIELDS as $input => $field_name) {
       if (isset($arguments[$input])) {
