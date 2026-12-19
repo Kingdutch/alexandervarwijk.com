@@ -7,6 +7,8 @@ dependencies:
     - canvas.component.marker.page_content
     - canvas.component.sdc.av.clickable-area
     - canvas.component.sdc.av.header
+    - canvas.component.sdc.navigation.message
+    - canvas.component.sdc.navigation.title
 name: Other
 configEntityTypeId: component
 weight: 0
@@ -15,3 +17,5 @@ items:
   - marker.page_content
   - sdc.av.clickable-area
   - sdc.av.header
+  - sdc.navigation.message
+  - sdc.navigation.title
