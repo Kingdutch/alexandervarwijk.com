@@ -121,4 +121,4 @@
     drupal:
       spec: '*/19 * * * *'
       commands:
-        start: 'cd web ; drush core-cron'
+        start: 'cd html ; drush core-cron'
