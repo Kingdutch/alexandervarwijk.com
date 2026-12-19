@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.post.field_seo_analysis
     - field.field.node.post.field_seo_description
     - field.field.node.post.field_seo_title
+    - field.field.node.post.field_summary
     - node.type.post
   module:
     - manage_display
@@ -52,4 +53,5 @@ hidden:
   field_seo_analysis: true
   field_seo_description: true
   field_seo_title: true
+  field_summary: true
   uid: true

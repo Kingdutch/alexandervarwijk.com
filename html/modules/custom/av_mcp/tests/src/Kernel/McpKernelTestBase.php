@@ -55,7 +55,6 @@ abstract class McpKernelTestBase extends KernelTestBase {
     'simple_oauth_server_metadata',
     'system',
     'text',
-    'text_with_summary',
     'user',
     'views',
   ];

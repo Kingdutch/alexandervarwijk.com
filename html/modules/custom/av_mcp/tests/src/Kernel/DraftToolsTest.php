@@ -34,12 +34,12 @@ final class DraftToolsTest extends McpKernelTestBase {
     FilterFormat::create(['format' => 'content_authoring', 'name' => 'Content Authoring'])->save();
     $this->grantPermissions(Role::load(RoleInterface::AUTHENTICATED_ID), ['use text format content_authoring']);
 
-    // As on the site, a post's body has a summary and is required.
+    // As on the site, a post's body is required and its summary isn't.
     FieldStorageConfig::loadByName('node', 'body')->delete();
     FieldStorageConfig::create([
       'field_name' => 'body',
       'entity_type' => 'node',
-      'type' => 'text_with_summary',
+      'type' => 'text_long',
     ])->save();
     FieldConfig::create([
       'field_name' => 'body',
@@ -47,6 +47,16 @@ final class DraftToolsTest extends McpKernelTestBase {
       'bundle' => 'post',
       'required' => TRUE,
       'settings' => ['allowed_formats' => ['content_authoring']],
+    ])->save();
+    FieldStorageConfig::create([
+      'field_name' => 'field_summary',
+      'entity_type' => 'node',
+      'type' => 'string_long',
+    ])->save();
+    FieldConfig::create([
+      'field_name' => 'field_summary',
+      'entity_type' => 'node',
+      'bundle' => 'post',
     ])->save();
 
     // As on the site, a post needs a hero image to be valid.
@@ -99,7 +109,9 @@ final class DraftToolsTest extends McpKernelTestBase {
     $this->assertSame((int) $this->author->id(), (int) $node->getOwnerId());
     $this->assertSame('A draft', $node->label());
     $this->assertSame('<p>Hello</p>', $node->body->value);
-    $this->assertSame('Greets.', $node->body->summary);
+    $this->assertSame('Greets.', $node->get('field_summary')->value);
+    $this->assertSame('Greets.', $result['summary']);
+    $this->assertArrayNotHasKey('field_summary', $result['fields']);
     $this->assertSame('content_authoring', $node->body->format);
     $this->assertTrue($node->get('field_hero_image')->isEmpty());
     $this->assertSame('Created through MCP.', $node->getRevisionLogMessage());

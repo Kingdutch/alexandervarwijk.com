@@ -7,7 +7,7 @@ dependencies:
     - filter.format.content_authoring
     - node.type.talk
   module:
-    - text_with_summary
+    - text
 id: node.talk.body
 field_name: body
 entity_type: node
@@ -19,8 +19,6 @@ translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  display_summary: true
-  required_summary: true
   allowed_formats:
     - content_authoring
-field_type: text_with_summary
+field_type: text_long

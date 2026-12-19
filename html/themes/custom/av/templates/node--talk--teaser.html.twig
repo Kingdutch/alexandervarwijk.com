@@ -74,7 +74,7 @@
         {{ content.field_talk_type }}
       </div>
       <h2><a data-expand-click-area href="{{ url }}" hreflang="{{ node.langcode.value }}">{{ node.label() }}</a></h2>
-      {{ content.body }}
+      {{ node.field_summary.isEmpty() ? content.body : content.field_summary }}
     </div>
   {% endblock %}
 {% endembed %}

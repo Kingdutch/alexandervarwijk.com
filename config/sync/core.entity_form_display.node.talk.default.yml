@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.talk.field_presenter_notes
     - field.field.node.talk.field_recording
     - field.field.node.talk.field_slides
+    - field.field.node.talk.field_summary
     - field.field.node.talk.field_talk_event
     - field.field.node.talk.field_talk_type
     - node.type.talk
@@ -14,21 +15,19 @@ dependencies:
     - media_library
     - path
     - scheduler
-    - text_with_summary
+    - text
 id: node.talk.default
 targetEntityType: node
 bundle: talk
 mode: default
 content:
   body:
-    type: text_textarea_with_summary
-    weight: 10
+    type: text_textarea
+    weight: 11
     region: content
     settings:
       rows: 9
-      summary_rows: 3
       placeholder: ''
-      show_summary: false
     third_party_settings: {  }
   created:
     type: datetime_timestamp
@@ -38,7 +37,7 @@ content:
     third_party_settings: {  }
   field_presenter_notes:
     type: string_textarea
-    weight: 13
+    weight: 14
     region: content
     settings:
       rows: 5
@@ -46,17 +45,25 @@ content:
     third_party_settings: {  }
   field_recording:
     type: media_library_widget
-    weight: 11
+    weight: 12
     region: content
     settings:
       media_types: {  }
     third_party_settings: {  }
   field_slides:
     type: media_library_widget
-    weight: 12
+    weight: 13
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_summary:
+    type: string_textarea
+    weight: 10
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
     third_party_settings: {  }
   field_talk_event:
     type: options_select
@@ -85,12 +92,12 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 52
+    weight: 53
     region: content
     settings: {  }
     third_party_settings: {  }
   scheduler_settings:
-    weight: 50
+    weight: 51
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -127,7 +134,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
   url_redirects:
-    weight: 14
+    weight: 15
     region: content
     settings: {  }
     third_party_settings: {  }
