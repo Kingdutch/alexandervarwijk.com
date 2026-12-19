@@ -13,7 +13,7 @@ dependencies:
     - node.type.talk
   module:
     - manage_display
-    - text
+    - text_with_summary
 id: node.talk.teaser
 targetEntityType: node
 bundle: talk

@@ -7,7 +7,7 @@ dependencies:
     - filter.format.content_authoring
     - node.type.resource
   module:
-    - text
+    - text_with_summary
 id: node.resource.body
 field_name: body
 entity_type: node
