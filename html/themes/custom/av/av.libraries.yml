@@ -15,6 +15,12 @@ info-banner:
     component:
       styles/components/info-banner.css: {}
 
+# Fixes for core's Navigation bar, added to its library in av.info.yml.
+navigation:
+  css:
+    theme:
+      styles/base/navigation.css: {}
+
 # The design's tokens, fonts and shared styles, for the Canvas components only
 # (components/*): pages without them don't load this library.
 design:

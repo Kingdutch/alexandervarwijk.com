@@ -1,0 +1,11 @@
+/*
+ * Core's Navigation (11.5) sets the top bar's height twice on :root: in
+ * top-bar.css, and again in admin-toolbar-control-bar.css with a typo,
+ * var(-admin-toolbar-space-64). Chrome drops that declaration; Firefox keeps
+ * it, so the variable is invalid there, and core's margin that moves the page
+ * below the fixed top bar computes to 0: the bar covers the header. Restore
+ * top-bar.css's value (64px). Loaded only with Navigation (av.info.yml).
+ */
+:root {
+  --admin-toolbar-top-bar-height: calc(4 * var(--admin-toolbar-rem));
+}
