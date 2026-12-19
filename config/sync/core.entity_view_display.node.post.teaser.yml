@@ -13,7 +13,7 @@ dependencies:
     - node.type.post
   module:
     - media
-    - text
+    - text_with_summary
 id: node.post.teaser
 targetEntityType: node
 bundle: post

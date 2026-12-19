@@ -10,8 +10,8 @@ dependencies:
     - field.field.node.post.field_seo_title
     - node.type.post
   module:
+    - manage_display
     - text
-    - user
 id: node.post.default
 targetEntityType: node
 bundle: post

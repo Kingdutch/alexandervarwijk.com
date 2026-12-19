@@ -7,7 +7,7 @@ dependencies:
     - field.field.block_content.titled_paragraphs.body
     - field.field.block_content.titled_paragraphs.field_css_class
   module:
-    - text
+    - text_with_summary
 id: block_content.titled_paragraphs.default
 targetEntityType: block_content
 bundle: titled_paragraphs

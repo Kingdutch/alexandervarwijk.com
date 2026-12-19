@@ -2,6 +2,8 @@ uuid: f0f45222-fc15-4f02-a70d-e02b1a29da1b
 langcode: en
 status: true
 dependencies:
+  config:
+    - node.type.post
   module:
     - node
 id: blogpost
@@ -12,7 +14,6 @@ selection_criteria:
   8b0c99e2-35db-4104-8af4-dcfe80b9bd87:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 8b0c99e2-35db-4104-8af4-dcfe80b9bd87
     context_mapping:
       node: node
     bundles:
