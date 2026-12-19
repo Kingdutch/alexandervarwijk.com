@@ -1,6 +1,6 @@
 - name: cms
 
-  type: 'php:8.3'
+  type: 'php:8.5'
 
   build:
     flavor: composer
