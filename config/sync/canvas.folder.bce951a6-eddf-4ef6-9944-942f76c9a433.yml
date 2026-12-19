@@ -1,0 +1,11 @@
+uuid: bce951a6-eddf-4ef6-9944-942f76c9a433
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.av_contact_form
+name: 'AV Contact'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.av_contact_form

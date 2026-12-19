@@ -1,0 +1,22 @@
+uuid: 17837814-2779-4230-a5a5-3a85df77e3ea
+langcode: en
+status: true
+dependencies:
+  module:
+    - av_contact
+active_version: 79e04a03a300d72d
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: av_contact_form
+        label: 'Contact form'
+        label_display: '0'
+        provider: av_contact
+    fallback_metadata:
+      slot_definitions: null
+label: 'Contact form'
+id: block.av_contact_form
+provider: av_contact
+source: block
+source_local_id: av_contact_form
