@@ -40,7 +40,7 @@ body {
 }
 
 header, main, footer {
-  @media (max-width: 48rem) {
+  @media (width <= 48rem) {
     padding: 0 1rem;
   }
 
@@ -56,10 +56,8 @@ header {
   background-color: rgb(37 99 235);
 
   @media (prefers-color-scheme: dark) {
-    & {
-      color: rgb(229 231 235);
-      background-color: rgb(17 24 39);
-    }
+    color: rgb(229 231 235);
+    background-color: rgb(17 24 39);
   }
 
   & > div {
@@ -78,7 +76,7 @@ header {
     font-weight: 500;
     line-height: 2rem;
 
-    @media (max-width: 25rem) {
+    @media (width <= 25rem) {
       font-size: 1.2rem;
       line-height: 1.4rem;
     }
