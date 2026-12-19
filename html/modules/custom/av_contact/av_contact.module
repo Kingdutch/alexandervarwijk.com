@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Sends contact form messages.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Utility\Html;
+
+/**
+ * Implements hook_mail().
+ */
+function av_contact_mail(string $key, array &$message, array $params): void {
+  // The body is read as HTML when the mail is turned into plain text, so
+  // escape what the visitor typed to keep it as written.
+  $message['subject'] = 'Contact form: ' . $params['name'];
+  $message['body'][] = Html::escape("Name: {$params['name']}\nEmail: {$params['email']}");
+  $message['body'][] = nl2br(Html::escape($params['message']), FALSE);
+}
