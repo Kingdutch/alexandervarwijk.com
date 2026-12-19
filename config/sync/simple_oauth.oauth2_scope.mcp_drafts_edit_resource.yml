@@ -1,0 +1,19 @@
+uuid: 5061ca81-36d3-4144-8eae-b02e5b68e94d
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_edit_resource
+name: 'mcp:drafts:edit-resource'
+description: 'Change your own unpublished resources.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Change your own unpublished resources.'
+  refresh_token:
+    status: true
+    description: 'Change your own unpublished resources.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'edit own resource content'

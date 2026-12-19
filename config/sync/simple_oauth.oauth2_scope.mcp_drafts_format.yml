@@ -1,0 +1,19 @@
+uuid: a5b25e49-953e-4a98-9626-a75b224a8e9b
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_format
+name: 'mcp:drafts:format'
+description: 'Write in the Content Authoring text format.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Write in the Content Authoring text format.'
+  refresh_token:
+    status: true
+    description: 'Write in the Content Authoring text format.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'use text format content_authoring'

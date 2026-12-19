@@ -1,0 +1,19 @@
+uuid: d097b34a-4f64-4bc5-864d-1d1405c2e629
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_edit_post
+name: 'mcp:drafts:edit-post'
+description: 'Change your own unpublished blog posts.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Change your own unpublished blog posts.'
+  refresh_token:
+    status: true
+    description: 'Change your own unpublished blog posts.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'edit own post content'

@@ -1,0 +1,18 @@
+uuid: 35189e29-bb47-416f-b1a2-645cce6934e4
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts
+name: 'mcp:drafts'
+description: 'Create unpublished drafts and change your own unpublished drafts through the MCP server.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Create unpublished drafts and change your own unpublished drafts through the MCP server.'
+  refresh_token:
+    status: true
+    description: 'Create unpublished drafts and change your own unpublished drafts through the MCP server.'
+umbrella: true
+parent: null
+granularity_id: null
+granularity_configuration: null

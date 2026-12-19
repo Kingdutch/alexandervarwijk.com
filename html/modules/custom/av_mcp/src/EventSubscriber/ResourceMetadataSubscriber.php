@@ -9,7 +9,7 @@ use Drupal\simple_oauth_server_metadata\Event\ResourceMetadataEvents;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Advertises the OAuth scope that MCP clients must request.
+ * Advertises the OAuth scopes that MCP clients request.
  *
  * MCP clients pick the scope to request from the protected resource metadata.
  * mcp_server_oauth only lists scopes of Tool API bridge tools, which we don't
@@ -18,9 +18,13 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 final class ResourceMetadataSubscriber implements EventSubscriberInterface {
 
   /**
-   * The simple_oauth.oauth2_scope that grants access to the MCP server.
+   * The simple_oauth.oauth2_scope names clients request.
+   *
+   * "mcp" reads content. "mcp:drafts" writes drafts: it is a separate
+   * umbrella, not a child of "mcp", so tokens granted only "mcp" stay
+   * read-only and the consent screen lists writing as its own line.
    */
-  public const SCOPE = 'mcp';
+  public const SCOPES = ['mcp', 'mcp:drafts'];
 
   /**
    * {@inheritdoc}
@@ -32,11 +36,11 @@ final class ResourceMetadataSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * Adds the MCP scope to the supported scopes.
+   * Adds the MCP scopes to the supported scopes.
    */
   public function onBuild(ResourceMetadataEvent $event): void {
     $scopes = $event->metadata['scopes_supported'] ?? [];
-    $event->addMetadataField('scopes_supported', array_values(array_unique([...$scopes, self::SCOPE])));
+    $event->addMetadataField('scopes_supported', array_values(array_unique([...$scopes, ...self::SCOPES])));
   }
 
 }

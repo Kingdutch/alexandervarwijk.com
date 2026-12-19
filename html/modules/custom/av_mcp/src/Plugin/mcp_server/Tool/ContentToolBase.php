@@ -10,6 +10,8 @@ use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\mcp_server\Plugin\ToolPluginBase;
+use Drupal\node\NodeInterface;
+use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -56,6 +58,23 @@ abstract class ContentToolBase extends ToolPluginBase {
    */
   public function checkAccess(AccountInterface $account): AccessResultInterface {
     return AccessResult::allowedIfHasPermission($account, 'access content');
+  }
+
+  /**
+   * Loads a node of an exposed type that the current user may view.
+   *
+   * @param int|string|null $id
+   *   The node id.
+   * @param string $label
+   *   How the content was asked for, for the error message.
+   */
+  protected function loadViewableNode(int|string|null $id, string $label): NodeInterface {
+    $node = $id !== NULL ? $this->entityTypeManager->getStorage('node')->load($id) : NULL;
+    // Don't reveal whether content exists when the account can't view it.
+    if (!$node instanceof NodeInterface || !in_array($node->bundle(), self::NODE_TYPES, TRUE) || !$node->access('view', $this->currentUser)) {
+      throw new ToolCallException(sprintf('No content found for "%s".', $label));
+    }
+    return $node;
   }
 
 }
