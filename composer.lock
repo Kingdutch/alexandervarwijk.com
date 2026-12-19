@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3ee1cb7c29b207fff33106ed7f7cb6d7",
+    "content-hash": "0ce4c8c54e657a9ce20e59b4e1d35920",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -3636,11 +3636,11 @@
         },
         {
             "name": "npm-asset/pdfjs-dist",
-            "version": "5.7.284",
+            "version": "6.5.438",
             "dist": {
                 "type": "tar",
-                "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.7.284.tgz",
-                "shasum": "01d9ff1d7ccd15245bdec8524a6770feb77fbb23"
+                "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+                "shasum": "e7f8986ec4ea04057b5d9d2f0e5b63ea94d2303f"
             },
             "type": "npm-asset",
             "license": [
