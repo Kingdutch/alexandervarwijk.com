@@ -1,0 +1,19 @@
+uuid: e33147d2-8143-471e-bc92-0bbb5551b629
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_edit_page
+name: 'mcp:drafts:edit-page'
+description: 'Change your own unpublished pages.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Change your own unpublished pages.'
+  refresh_token:
+    status: true
+    description: 'Change your own unpublished pages.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'edit own page content'

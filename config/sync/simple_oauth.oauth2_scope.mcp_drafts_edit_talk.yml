@@ -1,0 +1,19 @@
+uuid: 17eb9b90-1809-415c-bead-c65d0c028685
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_edit_talk
+name: 'mcp:drafts:edit-talk'
+description: 'Change your own unpublished talks.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Change your own unpublished talks.'
+  refresh_token:
+    status: true
+    description: 'Change your own unpublished talks.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'edit own talk content'

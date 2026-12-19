@@ -6,7 +6,6 @@ namespace Drupal\av_mcp\Plugin\mcp_server\Tool;
 
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\mcp_server\Attribute\Tool;
-use Drupal\node\NodeInterface;
 use Drupal\path_alias\AliasManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Mcp\Server\ClientGateway;
@@ -62,11 +61,7 @@ final class GetContent extends ContentToolBase {
     }
 
     $id = $arguments['id'] ?? $this->idFromUrl($arguments['url']);
-    $node = $id !== NULL ? $this->entityTypeManager->getStorage('node')->load($id) : NULL;
-    // Don't reveal whether content exists when the account can't view it.
-    if (!$node instanceof NodeInterface || !in_array($node->bundle(), self::NODE_TYPES, TRUE) || !$node->access('view', $this->currentUser)) {
-      throw new ToolCallException(sprintf('No content found for "%s".', $arguments['url'] ?? $id));
-    }
+    $node = $this->loadViewableNode($id, (string) ($arguments['url'] ?? $id));
 
     return $this->serializer->serialize($node, $this->currentUser);
   }

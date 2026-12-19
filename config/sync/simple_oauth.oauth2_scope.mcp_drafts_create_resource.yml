@@ -1,0 +1,19 @@
+uuid: 8424d739-9422-447b-af27-d937ce01839b
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_create_resource
+name: 'mcp:drafts:create-resource'
+description: 'Create unpublished resources.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Create unpublished resources.'
+  refresh_token:
+    status: true
+    description: 'Create unpublished resources.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'create resource content'

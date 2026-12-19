@@ -1,0 +1,210 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\av_mcp\Plugin\mcp_server\Tool;
+
+use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+use Mcp\Server\Exception\ToolCallException;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+
+/**
+ * Shared plumbing for the tools that write unpublished drafts.
+ *
+ * The tools never publish, delete or change who owns content: they only
+ * create unpublished nodes owned by the token's user and change those.
+ */
+abstract class DraftToolBase extends ContentToolBase {
+
+  /**
+   * The text format of the body, the only one the body fields allow.
+   */
+  private const BODY_FORMAT = 'content_authoring';
+
+  /**
+   * The inputs that set fields, shared by create_draft and update_draft.
+   */
+  protected const FIELD_INPUTS = [
+    'title' => [
+      'type' => 'string',
+      'description' => 'The title.',
+    ],
+    'body' => [
+      'type' => 'string',
+      'description' => 'The body (the description, for talks and resources) as HTML: paragraphs, headings, lists, links, code. Required, except for pages, whose content is in their layout.',
+    ],
+    'summary' => [
+      'type' => 'string',
+      'description' => 'A short plain-text summary shown in listings. Not for pages; required for talks.',
+    ],
+    'seo_title' => [
+      'type' => 'string',
+      'description' => 'The title for search engines, if it should differ from the title. Posts and pages only.',
+    ],
+    'seo_description' => [
+      'type' => 'string',
+      'description' => 'The description for search engines. Posts and pages only.',
+    ],
+    'link' => [
+      'type' => 'string',
+      'description' => 'The URL the resource points to. Resources only, required for them.',
+    ],
+    'resource_type' => [
+      'type' => 'string',
+      'description' => 'The name of an existing resource type, such as "Article". Resources only, required for them.',
+    ],
+    'event' => [
+      'type' => 'string',
+      'description' => 'The name of the existing event the talk was given at. Talks only, required for them.',
+    ],
+    'talk_type' => [
+      'type' => 'string',
+      'description' => 'The name of an existing talk type. Talks only, required for them.',
+    ],
+    'presenter_notes' => [
+      'type' => 'string',
+      'description' => 'Notes for the presenter. Talks only.',
+    ],
+  ];
+
+  /**
+   * The field each simple input sets.
+   */
+  private const FIELDS = [
+    'seo_title' => 'field_seo_title',
+    'seo_description' => 'field_seo_description',
+    'link' => 'field_link',
+    'presenter_notes' => 'field_presenter_notes',
+  ];
+
+  /**
+   * The field and vocabulary each term input sets.
+   */
+  private const TERM_FIELDS = [
+    'resource_type' => ['field_resource_type', 'resource_type'],
+    'event' => ['field_talk_event', 'talk_event'],
+    'talk_type' => ['field_talk_type', 'talk_types'],
+  ];
+
+  /**
+   * A post's hero image, which the author adds before publishing.
+   */
+  private const HERO_IMAGE = 'field_hero_image';
+
+  /**
+   * The time service.
+   */
+  private TimeInterface $time;
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
+    $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
+    $instance->time = $container->get('datetime.time');
+    return $instance;
+  }
+
+  /**
+   * The permissions of which the tool needs at least one.
+   *
+   * @return list<string>
+   *   The permission names.
+   */
+  abstract protected function permissions(): array;
+
+  /**
+   * {@inheritdoc}
+   */
+  public function checkAccess(AccountInterface $account): AccessResultInterface {
+    return AccessResult::allowedIfHasPermissions($account, $this->permissions(), 'OR');
+  }
+
+  /**
+   * Sets the fields given in the tool's arguments.
+   */
+  protected function applyInputs(NodeInterface $node, array $arguments): void {
+    if (isset($arguments['title'])) {
+      $node->setTitle($arguments['title']);
+    }
+    if (isset($arguments['body']) || isset($arguments['summary'])) {
+      $items = $this->field($node, 'body', isset($arguments['body']) ? 'body' : 'summary');
+      if (isset($arguments['summary']) && $items->getFieldDefinition()->getType() !== 'text_with_summary') {
+        throw new ToolCallException(sprintf('A %s has no "summary".', $node->bundle()));
+      }
+      $body = $items->first() ?? $items->appendItem();
+      $body->value = $arguments['body'] ?? $body->value ?? '';
+      if (isset($arguments['summary'])) {
+        $body->summary = $arguments['summary'];
+      }
+      $body->format = self::BODY_FORMAT;
+    }
+    foreach (self::FIELDS as $input => $field_name) {
+      if (isset($arguments[$input])) {
+        $this->field($node, $field_name, $input)->setValue($arguments[$input]);
+      }
+    }
+    foreach (self::TERM_FIELDS as $input => [$field_name, $vocabulary]) {
+      if (isset($arguments[$input])) {
+        $this->field($node, $field_name, $input)->setValue($this->termId($vocabulary, $arguments[$input], $input));
+      }
+    }
+  }
+
+  /**
+   * Validates and saves a draft as a new revision.
+   */
+  protected function saveDraft(NodeInterface $node, string $log_message): void {
+    $node->setUnpublished();
+    $node->setNewRevision();
+    $node->setRevisionUserId($this->currentUser->id());
+    $node->setRevisionCreationTime($this->time->getRequestTime());
+    $node->setRevisionLogMessage($log_message);
+
+    $errors = [];
+    foreach ($node->validate() as $violation) {
+      // The author adds a post's hero image before publishing.
+      if ($violation->getPropertyPath() === self::HERO_IMAGE && $node->get(self::HERO_IMAGE)->isEmpty()) {
+        continue;
+      }
+      $errors[] = sprintf('%s: %s', $violation->getPropertyPath() ?: 'content', strip_tags((string) $violation->getMessage()));
+    }
+    if ($errors) {
+      throw new ToolCallException('The draft was not saved. ' . implode(' ', $errors));
+    }
+    $node->save();
+  }
+
+  /**
+   * Returns the field an input sets, if the content type has it.
+   */
+  private function field(NodeInterface $node, string $field_name, string $input): FieldItemListInterface {
+    if (!$node->hasField($field_name)) {
+      throw new ToolCallException(sprintf('A %s has no "%s".', $node->bundle(), $input));
+    }
+    return $node->get($field_name);
+  }
+
+  /**
+   * Looks up an existing taxonomy term by name.
+   */
+  private function termId(string $vocabulary, string $name, string $input): int {
+    $storage = $this->entityTypeManager->getStorage('taxonomy_term');
+    $terms = $storage->loadByProperties(['vid' => $vocabulary, 'name' => $name]);
+    if ($terms) {
+      return (int) reset($terms)->id();
+    }
+    $names = array_map(
+      fn ($term) => $term->label(),
+      $storage->loadByProperties(['vid' => $vocabulary]),
+    );
+    sort($names);
+    throw new ToolCallException(sprintf('No %s named "%s". Use one of: %s.', $input, $name, implode(', ', $names) ?: 'none exist yet'));
+  }
+
+}

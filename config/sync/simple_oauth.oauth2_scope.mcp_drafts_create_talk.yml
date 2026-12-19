@@ -1,0 +1,19 @@
+uuid: c66ea4c1-9490-4c19-9b5c-e5d7981c7497
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_drafts_create_talk
+name: 'mcp:drafts:create-talk'
+description: 'Create unpublished talks.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Create unpublished talks.'
+  refresh_token:
+    status: true
+    description: 'Create unpublished talks.'
+umbrella: false
+parent: mcp_drafts
+granularity_id: permission
+granularity_configuration:
+  permission: 'create talk content'
