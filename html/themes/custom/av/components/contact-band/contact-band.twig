@@ -1,0 +1,13 @@
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-contact-band') }}>
+  <div class="av-wrap">
+    {% if kicker %}<p class="av-kicker">{{ kicker }}</p>{% endif %}
+    <h2 class="av-display av-h2 av-contact-band__heading">{{ heading }}</h2>
+    {% if text %}<p class="av-lead av-contact-band__text">{{ text }}</p>{% endif %}
+    <div class="av-contact-band__doors">{% block doors %}{% endblock %}</div>
+    {% if show_form %}
+      {# av_contact_form() comes from the av_contact module, see its README. #}
+      <div class="av-card av-contact-band__form">{{ av_contact_form() }}</div>
+    {% endif %}
+    <div class="av-actions av-contact-band__actions">{% block actions %}{% endblock %}</div>
+  </div>
+</section>

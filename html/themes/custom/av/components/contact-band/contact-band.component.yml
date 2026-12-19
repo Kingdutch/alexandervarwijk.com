@@ -1,0 +1,56 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Contact band
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: 'Closing section: heading, cards for each kind of visitor (Door), buttons, and optionally the contact form.'
+props:
+  type: object
+  required:
+  - heading
+  - show_form
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Contact heading
+    text:
+      type: string
+      title: Text
+      description: One or two sentences under the heading. Optional.
+    show_form:
+      type: boolean
+      title: Show the contact form
+      description: Shows the site's contact form (from the av_contact module) under the cards.
+      examples:
+      - false
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - band
+slots:
+  doors:
+    title: Doors
+    description: Door components, three in a row. Optional.
+  actions:
+    title: Buttons
+    description: 'Button components: e-mail, LinkedIn and so on. Optional.'
+libraryOverrides:
+  dependencies:
+  - av/design

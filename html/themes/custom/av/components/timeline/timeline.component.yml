@@ -1,0 +1,38 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Talks timeline
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: All talks grouped in columns of two years, filled from the talks automatically.
+props:
+  type: object
+  required:
+  - heading
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Small line above the heading. Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Section heading
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - navy
+libraryOverrides:
+  dependencies:
+  - av/design

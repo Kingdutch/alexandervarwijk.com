@@ -1,0 +1,95 @@
+/*
+ * Design tokens. Every colour in the theme comes from here.
+ *
+ * One primary colour (blue), navy for the header and dark surfaces, and
+ * orange only as a small accent: marks and underlines on navy. Orange is
+ * never text on a light background (2.7:1).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Palette */
+  --navy: #0f2048;
+  --navy-deep: #0a1735;
+  --navy-raised: #172a5c;
+  --blue: #1d4fd8;
+  --orange: #ef7a1a;
+  --off-white: #f8f9fb;
+  --blue-grey: #e7ecf4;
+
+  /* Roles, light */
+  --color-bg: var(--off-white);
+  --color-surface: #fff;
+  --color-band: var(--blue-grey);
+  --color-ink: #141a28;
+  --color-body-2: #374050;
+  --color-muted: #586172;
+  --color-line: #dfe3ea;
+  --color-link: var(--blue);
+  --color-link-underline: var(--blue);
+  --color-accent: var(--blue);
+  --color-on-accent: #fff;
+  --color-tag-bg: #eef0f3;
+  --color-focus: var(--blue);
+  --color-code-bg: #fff;
+
+  /* The header is navy in both schemes. */
+  --color-header-bg: var(--navy);
+  --color-header-fg: #fff;
+  --color-header-line: rgb(255 255 255 / 16%);
+
+  /* Type */
+  --font-head: archivo, system-ui, sans-serif;
+  --font-body: figtree, system-ui, sans-serif;
+  --font-mono: ui-monospace, menlo, monaco, consolas, monospace;
+  --head-weight: 700;
+  --head-stretch: 80%;
+  --head-track: -0.015em;
+  --step-h1: clamp(2.25rem, 1.75rem + 1.8vw, 3.25rem);
+  --step-h2: clamp(1.6rem, 1.4rem + .6vw, 2rem);
+  --step-h3: clamp(1.3rem, 1.2rem + .4vw, 1.5rem);
+  --step-body: 1.0625rem;
+  --step-small: .9375rem;
+  --step-xs: .8125rem;
+
+  /* Space and layout */
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --page: 74rem;
+  --measure: 70ch;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --radius: .75rem;
+}
+
+/* Dark: light backgrounds become navy shades. Screen only, so print stays light. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--navy);
+    --color-surface: var(--navy-raised);
+    --color-band: var(--navy-deep);
+    --color-ink: #fff;
+    --color-body-2: #e4e7ec;
+    --color-muted: #b4bac6;
+    --color-line: rgb(255 255 255 / 16%);
+    --color-link: #fff;
+    --color-link-underline: var(--orange);
+    --color-accent: #fff;
+    --color-on-accent: var(--navy);
+    --color-tag-bg: #233669;
+    --color-focus: var(--orange);
+    --color-code-bg: var(--navy-deep);
+    --color-header-bg: var(--navy-deep);
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}

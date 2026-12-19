@@ -1,0 +1,37 @@
+.av-timeline {
+  & .av-timeline__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--s6) var(--s5);
+  }
+
+  & .av-timeline__years {
+    padding-bottom: var(--s3);
+    border-bottom: 1px solid var(--color-line);
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+
+  & li {
+    display: grid;
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  & a {
+    --av-a: var(--color-ink);
+
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--color-link-underline);
+    }
+  }
+
+  & li span {
+    color: var(--color-muted);
+    font-size: var(--step-small);
+  }
+}

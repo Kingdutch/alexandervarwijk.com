@@ -1,0 +1,38 @@
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-callout', illustration != 'none' ? 'av-callout--illustrated') }}>
+  <div class="av-wrap av-callout__grid">
+    <div>
+      {% if kicker %}<p class="av-kicker">{{ kicker }}</p>{% endif %}
+      <h2 class="av-display av-h2 av-callout__heading">{{ heading }}{% if highlight %} <span class="av-hl">{{ highlight }}</span>{% endif %}</h2>
+      {% if source %}<p class="av-muted av-callout__source">{{ source }}</p>{% endif %}
+      {% if text %}<p class="av-lead av-callout__text">{{ text }}</p>{% endif %}
+      {% if (primary_label and primary_url) or (link_label and link_url) %}
+        <div class="av-actions av-callout__actions">
+          {% if primary_label and primary_url %}<a class="av-btn av-btn--primary" href="{{ primary_url }}">{{ primary_label }}</a>{% endif %}
+          {% if link_label and link_url %}<a class="av-arrow-link" href="{{ link_url }}">{{ link_label }}</a>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% if illustration == 'async' %}
+      {# Decorative: the heading carries the message. #}
+      <svg class="av-callout__illustration" viewBox="0 0 520 380" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+        <g class="av-callout__line">
+          <circle cx="50" cy="190" r="30" class="av-callout__fill" stroke="none"/>
+          <text x="50" y="195" class="av-callout__node" stroke="none" font-weight="800" font-size="13" text-anchor="middle">START</text>
+          <path d="M85 190 C 140 190, 150 120, 205 112"/>
+          <path d="M85 190 C 140 190, 150 260, 205 268"/>
+          <ellipse cx="240" cy="96" rx="26" ry="9" class="av-callout__fill" stroke="none"/><rect x="214" y="96" width="52" height="40" class="av-callout__fill" stroke="none"/><ellipse cx="240" cy="136" rx="26" ry="9" class="av-callout__fill" stroke="none"/>
+          <ellipse cx="240" cy="252" rx="26" ry="9" class="av-callout__fill" stroke="none"/><rect x="214" y="252" width="52" height="40" class="av-callout__fill" stroke="none"/><ellipse cx="240" cy="292" rx="26" ry="9" class="av-callout__fill" stroke="none"/>
+          <g transform="translate(240 190)"><path d="M-30 -6 A 30 30 0 0 1 26 -14"/><path d="M30 6 A 30 30 0 0 1 -26 14"/><path d="M26 -14 l2 -14 M26 -14 l-13 -3"/><path d="M-26 14 l-2 14 M-26 14 l13 3"/></g>
+          <path d="M275 116 C 330 125, 330 180, 380 188"/>
+          <path d="M275 270 C 330 262, 330 200, 380 192"/>
+          <path d="M380 190 h40"/><path d="M412 180 l12 10 -12 10"/>
+          <rect x="440" y="160" width="60" height="60" class="av-callout__fill" stroke="none"/>
+          <text x="470" y="195" class="av-callout__node" stroke="none" font-weight="800" font-size="13" text-anchor="middle">END</text>
+          <path d="M312 40 l22 38 h-44 z" class="av-callout__fill" stroke="none"/><rect x="309" y="52" width="6" height="14" class="av-callout__node" stroke="none"/><rect x="309" y="69" width="6" height="5" class="av-callout__node" stroke="none"/>
+          <path d="M350 52 l16 -9 16 9 v18 l-16 9 -16 -9 z" class="av-callout__mark" stroke="none"/>
+          <rect x="300" y="300" width="46" height="32" rx="3" class="av-callout__fill" stroke="none"/><path d="M300 302 l23 18 23 -18" class="av-callout__node-line" stroke-width="3"/>
+        </g>
+      </svg>
+    {% endif %}
+  </div>
+</section>

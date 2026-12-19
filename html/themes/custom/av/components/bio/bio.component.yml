@@ -1,0 +1,70 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Bio and photo
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: Speaker bio with Short and Long buttons and a Copy button, a headshot with a download button,
+  and a link. Can sit in a Two columns section.
+props:
+  type: object
+  required:
+  - heading
+  - short
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Small line above the heading. Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Section heading
+    link_label:
+      type: string
+      title: Link text
+      description: Arrow link beside the heading; shown only with a link URL. Optional.
+    link_url:
+      type: string
+      title: Link URL
+      description: Where the arrow link goes. Optional.
+      format: uri-reference
+    short:
+      type: string
+      title: Short bio
+      description: Shown first.
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+      - <p>Short bio.</p>
+    long:
+      type: string
+      title: Long bio
+      description: 'Shown with the Long button. Optional: without it there are no Short/Long buttons.'
+      contentMediaType: text/html
+      x-formatting-context: block
+    headshot:
+      $ref: json-schema-definitions://canvas.module/image
+      type: object
+      title: Headshot
+      description: Shown small, with a download link to the full image. Optional.
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - page
+libraryOverrides:
+  dependencies:
+  - av/design
+  - core/drupal
+  - core/once

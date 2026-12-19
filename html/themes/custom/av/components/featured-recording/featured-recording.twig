@@ -1,0 +1,12 @@
+<figure{{ attributes.addClass('av-ds', 'av-featured-recording') }}>
+  <a class="av-featured-recording__link" href="{{ url }}">
+    {% if cover.src %}
+      <img src="{{ file_url(cover.src) }}" alt="">
+    {% else %}
+      <span class="av-display av-featured-recording__title" aria-hidden="true">{{ title }}</span>
+    {% endif %}
+    <span class="av-featured-recording__play" aria-hidden="true"></span>
+    <span class="visually-hidden">{{ 'Watch'|t }}: {{ title }}</span>
+  </a>
+  {% if caption %}<figcaption class="av-featured-recording__caption">{{ caption }}</figcaption>{% endif %}
+</figure>

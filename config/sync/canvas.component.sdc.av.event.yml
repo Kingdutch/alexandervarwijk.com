@@ -1,0 +1,40 @@
+uuid: b82b9b64-e562-43b6-99a9-17c4b59aa04b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - av
+active_version: 575b5c378d9780b1
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        name:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'Event name'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        note:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: Event
+id: sdc.av.event
+provider: av
+source: sdc
+source_local_id: 'av:event'

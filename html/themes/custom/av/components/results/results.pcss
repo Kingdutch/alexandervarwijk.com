@@ -1,0 +1,38 @@
+.av-results {
+  & .av-results__numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--s6);
+  }
+
+  & .av-results__numbers .av-result {
+    padding-top: var(--s5);
+    border-top: 1px solid var(--color-ink);
+  }
+
+  /* The diagram card, then the story cards stacked beside it. */
+  & .av-results__stories {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s5);
+    align-items: start;
+
+    &:has(> *) {
+      margin-top: var(--s8);
+    }
+
+    & > .av-comparison {
+      grid-row: span 3;
+    }
+  }
+}
+
+@media (width <= 56rem) {
+  .av-results .av-results__stories {
+    grid-template-columns: minmax(0, 1fr);
+
+    & > .av-comparison {
+      grid-row: auto;
+    }
+  }
+}

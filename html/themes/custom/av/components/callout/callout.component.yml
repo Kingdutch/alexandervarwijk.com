@@ -1,0 +1,81 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Callout
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: A section with a large statement, a source line, text, a button and a link, and an optional
+  diagram at the right. Navy by default.
+props:
+  type: object
+  required:
+  - heading
+  - illustration
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Callout heading
+    highlight:
+      type: string
+      title: Highlighted part
+      description: Rest of the heading, underlined in orange on navy. Optional.
+    source:
+      type: string
+      title: Source line
+      description: Small line under the heading, such as where a quote is from. Optional.
+    text:
+      type: string
+      title: Text
+      description: One or two sentences. Optional.
+    primary_label:
+      type: string
+      title: Button text
+      description: Optional; shown only with its URL.
+    primary_url:
+      type: string
+      title: Button URL
+      description: Optional.
+      format: uri-reference
+    link_label:
+      type: string
+      title: Link text
+      description: Optional; shown only with its URL.
+    link_url:
+      type: string
+      title: Link URL
+      description: Optional.
+      format: uri-reference
+    illustration:
+      type: string
+      title: Illustration
+      enum:
+      - none
+      - async
+      meta:enum:
+        none: None
+        async: Async flow diagram
+      examples:
+      - none
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - navy
+libraryOverrides:
+  dependencies:
+  - av/design

@@ -1,0 +1,6 @@
+.av-story-card .av-kicker {
+    margin-bottom: var(--s2);
+  }
+  .av-story-card b, .av-story-card strong {
+    font-weight: 600;
+  }

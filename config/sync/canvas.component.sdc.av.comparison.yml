@@ -1,0 +1,92 @@
+uuid: ba4bae39-85a6-42ce-bddc-4a13a942e3b6
+langcode: en
+status: true
+dependencies:
+  theme:
+    - av
+active_version: 2c48af39a99c3781
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        title:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'Before and after'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        before_value:
+          required: true
+          field_type: integer
+          field_storage_settings: {  }
+          field_instance_settings:
+            min: 1
+            max: null
+          field_widget: number
+          default_value:
+            -
+              value: 10
+          expression: ℹ︎integer␟value
+          derived_schema_metadata: {  }
+        before_text:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: Before
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        after_value:
+          required: true
+          field_type: integer
+          field_storage_settings: {  }
+          field_instance_settings:
+            min: 1
+            max: null
+          field_widget: number
+          default_value:
+            -
+              value: 5
+          expression: ℹ︎integer␟value
+          derived_schema_metadata: {  }
+        after_text:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: After
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        label:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'Before and after'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Before and after'
+id: sdc.av.comparison
+provider: av
+source: sdc
+source_local_id: 'av:comparison'

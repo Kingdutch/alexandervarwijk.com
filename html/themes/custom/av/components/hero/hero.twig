@@ -1,0 +1,26 @@
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--navy', 'av-hero') }}>
+  <div class="av-wrap av-hero__grid">
+    <div class="av-hero__main">
+      {% if kicker %}<p class="av-kicker">{{ kicker }}</p>{% endif %}
+      <h1 class="av-display av-hero__heading">{{ heading }}{% if highlight %}<br> <span class="av-hl">{{ highlight }}</span>{% endif %}</h1>
+      {% if lead %}<p class="av-lead av-hero__lead">{{ lead }}</p>{% endif %}
+      {% if (primary_label and primary_url) or (secondary_label and secondary_url) %}
+        <div class="av-actions av-hero__actions">
+          {% if primary_label and primary_url %}<a class="av-btn av-btn--primary" href="{{ primary_url }}">{{ primary_label }}</a>{% endif %}
+          {% if secondary_label and secondary_url %}<a class="av-btn av-btn--secondary" href="{{ secondary_url }}">{{ secondary_label }}</a>{% endif %}
+        </div>
+      {% endif %}
+      <div class="av-hero__stats">{% block stats %}{% endblock %}</div>
+    </div>
+    {% if portrait.src %}
+      <figure class="av-hero__portrait">
+        <img src="{{ file_url(portrait.src) }}" alt="{{ portrait.alt }}"{% if portrait.width %} width="{{ portrait.width }}"{% endif %}{% if portrait.height %} height="{{ portrait.height }}"{% endif %}>
+      </figure>
+    {% else %}
+      <div class="av-hero__aside">{% block aside %}{% endblock %}</div>
+    {% endif %}
+  </div>
+  {% if note %}
+    <div class="av-hero__note"><div class="av-wrap">{{ note }}</div></div>
+  {% endif %}
+</section>

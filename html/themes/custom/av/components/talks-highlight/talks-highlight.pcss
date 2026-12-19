@@ -1,0 +1,89 @@
+.av-talks-highlight {
+  & .av-talks-highlight__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--s5);
+  }
+
+  & .av-talk-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+
+    --av-a: var(--color-ink);
+
+    text-decoration: none;
+    transition: transform 150ms;
+
+    &:hover {
+      transform: translateY(-2px);
+
+      & .av-talk-card__title {
+        text-decoration: underline;
+        text-decoration-color: var(--color-link-underline);
+      }
+    }
+  }
+
+  /* A generated cover in the style of his title slides, until talks have covers. */
+  & .av-talk-card__cover {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    aspect-ratio: 16 / 9;
+    padding: var(--s5);
+    background: var(--blue);
+    color: #fff;
+
+    &.av-talk-card__cover--keynote {
+      background: var(--orange);
+      color: var(--navy);
+    }
+
+    &.av-talk-card__cover--other {
+      background: var(--navy);
+    }
+  }
+
+  & .av-talk-card__cover-meta {
+    font: 700 .6875rem / 1.2 var(--font-body);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  & .av-talk-card__cover-title {
+    color: inherit;
+    font-size: 1.9rem;
+    font-stretch: 62%;
+    line-height: .95;
+    text-transform: uppercase;
+  }
+
+  & .av-talk-card__body {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s5);
+  }
+
+  & .av-talk-card__meta {
+    color: var(--color-muted);
+    font-size: var(--step-small);
+  }
+
+  & .av-talks-highlight__events:has(> *) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s6);
+    margin-top: var(--s7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-talks-highlight .av-talk-card {
+    transition: none;
+  }
+}

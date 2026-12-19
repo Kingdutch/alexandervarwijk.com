@@ -1,0 +1,23 @@
+{#
+  groups: all talks in columns of two years, newest first, set by the theme
+  (Drupal\av\ComponentLists): label, items (title, url, meta).
+#}
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-timeline') }}>
+  <div class="av-wrap">
+    {% include '@av/partials/av-section-head.html.twig' %}
+    {% if groups %}
+      <div class="av-timeline__groups">
+        {% for group in groups %}
+          <div class="av-timeline__group">
+            <h3 class="av-display av-timeline__years">{{ group.label }}</h3>
+            <ul>
+              {% for item in group.items %}
+                <li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.meta %}<span>{{ item.meta }}</span>{% endif %}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

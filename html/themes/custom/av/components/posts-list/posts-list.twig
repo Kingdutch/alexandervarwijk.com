@@ -1,0 +1,23 @@
+{#
+  items: the newest posts, set by the theme (Drupal\av\ComponentLists):
+  title, url, date, datetime, summary.
+#}
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-posts-list') }}>
+  <div class="av-wrap">
+    {% include '@av/partials/av-section-head.html.twig' %}
+    {% if items %}
+      <ul class="av-posts-list__list">
+        {% for item in items %}
+          <li class="av-posts-list__item">
+            <time datetime="{{ item.datetime }}">{{ item.date }}</time>
+            <div>
+              <h3 class="av-display av-h3"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+              {% if item.summary %}<p class="av-muted">{{ item.summary }}</p>{% endif %}
+            </div>
+            <span class="av-arrow-link" aria-hidden="true">Read →</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>

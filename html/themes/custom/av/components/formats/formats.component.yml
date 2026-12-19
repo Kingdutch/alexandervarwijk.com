@@ -1,0 +1,42 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Formats
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: A row of cards with counts per format (Format), such as 12 presentations.
+props:
+  type: object
+  required:
+  - heading
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Small line above the heading. Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Section heading
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - navy
+slots:
+  formats:
+    title: Formats
+    description: Format components, up to five in a row.
+libraryOverrides:
+  dependencies:
+  - av/design

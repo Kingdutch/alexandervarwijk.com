@@ -1,0 +1,38 @@
+uuid: 1f75227d-739a-4967-82a8-cba2df42d0ac
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+  theme:
+    - av
+active_version: d05fd3cb9c98bd3d
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        surface:
+          required: true
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: page
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions:
+        start:
+          title: Left
+          description: 'A section, such as Topics.'
+        end:
+          title: Right
+          description: 'A section, such as Bio and photo.'
+label: 'Two columns'
+id: sdc.av.split
+provider: av
+source: sdc
+source_local_id: 'av:split'

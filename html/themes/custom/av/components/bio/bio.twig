@@ -1,0 +1,25 @@
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-bio') }}>
+  <div class="av-wrap">
+    {% include '@av/partials/av-section-head.html.twig' %}
+    <div class="av-card av-bio__card">
+      <div class="av-bio__controls" hidden>
+        {% if long %}
+          <button type="button" class="av-bio__toggle" data-av-bio-show="short" aria-pressed="true">Short</button>
+          <button type="button" class="av-bio__toggle" data-av-bio-show="long" aria-pressed="false">Long</button>
+        {% endif %}
+        <button type="button" class="av-bio__toggle" data-av-bio-copy>Copy</button>
+        <span class="av-bio__status" role="status"></span>
+      </div>
+      <div class="av-bio__text" data-av-bio="short">{{ short }}</div>
+      {% if long %}
+        <div class="av-bio__text" data-av-bio="long">{{ long }}</div>
+      {% endif %}
+      {% if headshot.src %}
+        <div class="av-bio__headshot">
+          <img src="{{ file_url(headshot.src) }}" alt="{{ headshot.alt }}" width="72" height="72">
+          <a class="av-btn av-btn--primary" href="{{ file_url(headshot.src) }}" download>Download headshot</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

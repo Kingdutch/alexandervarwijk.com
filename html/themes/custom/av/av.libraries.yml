@@ -15,6 +15,16 @@ info-banner:
     component:
       styles/components/info-banner.css: {}
 
+# The design's tokens, fonts and shared styles, for the Canvas components only
+# (components/*): pages without them don't load this library.
+design:
+  css:
+    base:
+      styles/base/fonts.css: {}
+      styles/base/tokens.css: {}
+    component:
+      styles/components/design.css: {}
+
 pdf-dist:
   remote: https://github.com/mozilla/pdf.js/
   version: 6.5.438

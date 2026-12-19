@@ -1,0 +1,28 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Format
+group: 'Alexander Varwijk: Items'
+status: stable
+description: A count, a format name and an optional line. Place in Formats.
+props:
+  type: object
+  required:
+  - count
+  - label
+  properties:
+    count:
+      type: string
+      title: Count
+      examples:
+      - '1'
+    label:
+      type: string
+      title: Format
+      examples:
+      - Format
+    text:
+      type: string
+      title: Text
+      description: Such as where. Optional.
+libraryOverrides:
+  dependencies:
+  - av/design

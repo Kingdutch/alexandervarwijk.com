@@ -1,0 +1,55 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Latest posts
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: The newest posts with date, title and summary, filled from the posts automatically.
+props:
+  type: object
+  required:
+  - heading
+  - count
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Small line above the heading. Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Section heading
+    link_label:
+      type: string
+      title: Link text
+      description: Arrow link beside the heading; shown only with a link URL. Optional.
+    link_url:
+      type: string
+      title: Link URL
+      description: Where the arrow link goes. Optional.
+      format: uri-reference
+    count:
+      type: integer
+      title: Number of posts
+      minimum: 1
+      maximum: 10
+      examples:
+      - 3
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - page
+libraryOverrides:
+  dependencies:
+  - av/design

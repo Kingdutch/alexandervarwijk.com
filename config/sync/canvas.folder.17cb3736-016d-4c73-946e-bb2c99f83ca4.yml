@@ -1,0 +1,27 @@
+uuid: 17cb3736-016d-4c73-946e-bb2c99f83ca4
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.av.button
+    - canvas.component.sdc.av.comparison
+    - canvas.component.sdc.av.door
+    - canvas.component.sdc.av.event
+    - canvas.component.sdc.av.featured-recording
+    - canvas.component.sdc.av.format
+    - canvas.component.sdc.av.result
+    - canvas.component.sdc.av.story-card
+    - canvas.component.sdc.av.topic
+name: 'Alexander Varwijk: Items'
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.av.button
+  - sdc.av.comparison
+  - sdc.av.door
+  - sdc.av.event
+  - sdc.av.featured-recording
+  - sdc.av.format
+  - sdc.av.result
+  - sdc.av.story-card
+  - sdc.av.topic

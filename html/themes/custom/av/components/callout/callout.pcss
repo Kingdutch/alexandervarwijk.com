@@ -1,0 +1,62 @@
+.av-callout {
+  & .av-callout__grid {
+    display: grid;
+    gap: var(--s8);
+    align-items: center;
+  }
+
+  &.av-callout--illustrated .av-callout__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  & .av-callout__heading {
+    max-width: 46rem;
+    margin: var(--s4) 0 var(--s5);
+  }
+
+  & .av-callout__source {
+    margin-top: var(--s2);
+    font-size: var(--step-small);
+  }
+
+  & .av-callout__text {
+    max-width: 40rem;
+    margin-top: var(--s5);
+  }
+
+  & .av-callout__actions {
+    margin-top: var(--s6);
+  }
+
+  & .av-callout__illustration {
+    width: 100%;
+    height: auto;
+    font-family: var(--font-body);
+  }
+
+  & .av-callout__line {
+    stroke: var(--color-ink);
+  }
+
+  & .av-callout__fill {
+    fill: var(--color-ink);
+  }
+
+  & .av-callout__node {
+    fill: var(--color-bg);
+  }
+
+  & .av-callout__node-line {
+    stroke: var(--color-bg);
+  }
+
+  & .av-callout__mark {
+    fill: var(--orange);
+  }
+}
+
+@media (width <= 56rem) {
+  .av-callout.av-callout--illustrated .av-callout__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

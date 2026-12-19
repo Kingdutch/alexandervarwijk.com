@@ -1,0 +1,31 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Door
+group: 'Alexander Varwijk: Items'
+status: stable
+description: A card for one kind of visitor, with a link. Place in Contact band (Doors).
+props:
+  type: object
+  required:
+  - title
+  properties:
+    title:
+      type: string
+      title: Title
+      examples:
+      - Card title
+    text:
+      type: string
+      title: Text
+      description: Optional.
+    link_label:
+      type: string
+      title: Link text
+      description: Optional; shown only with its URL.
+    link_url:
+      type: string
+      title: Link URL
+      description: Optional; the whole card links here.
+      format: uri-reference
+libraryOverrides:
+  dependencies:
+  - av/design

@@ -1,0 +1,24 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Topic
+group: 'Alexander Varwijk: Items'
+status: stable
+description: One numbered topic. Place in Topics.
+props:
+  type: object
+  required:
+  - title
+  properties:
+    title:
+      type: string
+      title: Title
+      examples:
+      - Topic
+    text:
+      type: string
+      title: Text
+      description: Talks on it, and so on. Italic and bold allowed. Optional.
+      contentMediaType: text/html
+      x-formatting-context: inline
+libraryOverrides:
+  dependencies:
+  - av/design

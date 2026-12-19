@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Story card
+group: 'Alexander Varwijk: Items'
+status: stable
+description: A card with a kicker and one or two sentences. Place in Results (Stories).
+props:
+  type: object
+  required:
+  - text
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Optional.
+    text:
+      type: string
+      title: Text
+      description: Bold allowed.
+      contentMediaType: text/html
+      x-formatting-context: inline
+      examples:
+      - <p>One or two sentences.</p>
+libraryOverrides:
+  dependencies:
+  - av/design

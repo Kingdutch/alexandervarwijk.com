@@ -1,0 +1,32 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Result
+group: 'Alexander Varwijk: Items'
+status: stable
+description: One big number with a short text. Place in Results (Numbers) or Hero (Numbers).
+props:
+  type: object
+  required:
+  - value
+  - text
+  properties:
+    value:
+      type: string
+      title: Number
+      description: The big number, such as 80% or 19.
+      examples:
+      - '0'
+    unit:
+      type: string
+      title: Unit
+      description: Small text after the number, such as days. Optional.
+    text:
+      type: string
+      title: Text
+      description: What the number means. Bold allowed.
+      contentMediaType: text/html
+      x-formatting-context: inline
+      examples:
+      - <p>What the number means.</p>
+libraryOverrides:
+  dependencies:
+  - av/design

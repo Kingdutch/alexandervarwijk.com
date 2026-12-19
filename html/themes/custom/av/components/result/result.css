@@ -1,0 +1,17 @@
+.av-result .av-result__value {
+    font-size: var(--step-number);
+    line-height: 1;
+  }
+
+    .av-result .av-result__value small {
+      font-size: .45em;
+      letter-spacing: 0;
+    }
+  .av-result .av-result__text {
+    margin-top: var(--s4);
+    color: var(--color-body-2);
+  }
+  .av-result .av-result__text b, .av-result .av-result__text strong {
+      font-weight: 600;
+      color: var(--color-ink);
+    }

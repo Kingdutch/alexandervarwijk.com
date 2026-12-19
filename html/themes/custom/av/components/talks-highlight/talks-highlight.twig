@@ -1,0 +1,32 @@
+{#
+  items: the newest talks, set by the theme (Drupal\av\ComponentLists): title,
+  url, meta, type, recording, cover.
+#}
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-talks-highlight') }}>
+  <div class="av-wrap">
+    {% include '@av/partials/av-section-head.html.twig' %}
+    {% if items %}
+      <ul class="av-talks-highlight__list">
+        {% for item in items %}
+          <li>
+            <a class="av-talk-card" href="{{ item.url }}">
+              <span class="av-talk-card__cover av-talk-card__cover--{{ item.cover }}" aria-hidden="true">
+                <span class="av-talk-card__cover-meta">{{ item.meta }}</span>
+                <span class="av-display av-talk-card__cover-title">{{ item.title }}</span>
+              </span>
+              <span class="av-talk-card__body">
+                <span>
+                  {% if item.type %}<span class="av-tag">{{ item.type }}</span>{% endif %}
+                  {% if item.recording %}<span class="av-tag">Video</span>{% endif %}
+                </span>
+                <span class="av-display av-h3 av-talk-card__title">{{ item.title }}</span>
+                <span class="av-talk-card__meta">{{ item.meta }}</span>
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="av-talks-highlight__events">{% block events %}{% endblock %}</div>
+  </div>
+</section>

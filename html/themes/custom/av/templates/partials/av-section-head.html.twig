@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * The kicker, heading and optional arrow link of a design section.
+ *
+ * Included by the components in components/. Variables: kicker, heading,
+ * link_label, link_url.
+ */
+#}
+{% if kicker or heading or (link_label and link_url) %}
+  <div class="av-section-head">
+    <div>
+      {% if kicker %}<p class="av-kicker">{{ kicker }}</p>{% endif %}
+      {% if heading %}<h2 class="av-display av-h2">{{ heading }}</h2>{% endif %}
+    </div>
+    {% if link_label and link_url %}
+      <a class="av-arrow-link" href="{{ link_url }}">{{ link_label }} →</a>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,29 @@
+.av-comparison {
+  & svg {
+    width: 100%;
+    height: auto;
+    margin-top: var(--s5);
+    font-family: var(--font-body);
+  }
+
+  & .av-comparison__muted {
+    fill: var(--color-muted);
+  }
+
+  & .av-comparison__ink {
+    fill: var(--color-ink);
+  }
+
+  & .av-comparison__line {
+    stroke: var(--color-ink);
+  }
+
+  /* Orange only as marks, never as text. */
+  & .av-comparison__accent {
+    stroke: var(--orange);
+  }
+
+  & .av-comparison__accent-fill {
+    fill: var(--orange);
+  }
+}

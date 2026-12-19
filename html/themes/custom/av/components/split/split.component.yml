@@ -1,0 +1,35 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Two columns
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: Two sections side by side on desktop, such as Topics and Bio and photo; stacked on mobile.
+props:
+  type: object
+  required:
+  - surface
+  properties:
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - page
+slots:
+  start:
+    title: Left
+    description: A section, such as Topics.
+  end:
+    title: Right
+    description: A section, such as Bio and photo.
+libraryOverrides:
+  dependencies:
+  - av/design
