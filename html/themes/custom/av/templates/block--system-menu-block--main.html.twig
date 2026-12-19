@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * The main navigation, with a "Menu" button for narrow screens.
+ *
+ * The button stays hidden until navigation.js runs; without JavaScript the
+ * menu is a plain list.
+ */
+#}
+{% extends "@system/block--system-menu-block.html.twig" %}
+{% block content %}
+  {{ attach_library('av/main-menu') }}
+  <button type="button" class="nav-toggle" aria-expanded="false" hidden>{{ 'Menu'|t }}</button>
+  {{ content }}
+{% endblock %}

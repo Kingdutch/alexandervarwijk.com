@@ -12,6 +12,13 @@ card:
     component:
       styles/components/card.css: {}
 
+main-menu:
+  dependencies:
+    - core/drupal
+    - core/once
+  js:
+    js/navigation.js: {}
+
 info-banner:
   css:
     component:
