@@ -1,0 +1,20 @@
+uuid: d8797af9-8b05-4da4-9fca-0321567bccd3
+langcode: en
+status: false
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: kBOiM7cR4hJUybFC2gOK_hzhnqysLI84dLgn4BP0hzc
+id: canvas_update_content_template
+tool_id: canvas_update_content_template
+description: null

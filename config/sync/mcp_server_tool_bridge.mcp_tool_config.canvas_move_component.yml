@@ -1,0 +1,20 @@
+uuid: bb31e6d0-2e85-4450-bba3-a631bf804b00
+langcode: en
+status: true
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: oxgbZMrTVIdPhX548cCBlqJZiyIt_OnHDNguvFNUlqA
+id: canvas_move_component
+tool_id: canvas_move_component
+description: null

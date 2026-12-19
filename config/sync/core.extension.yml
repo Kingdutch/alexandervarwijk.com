@@ -8,6 +8,7 @@ module:
   block_content: 0
   breakpoint: 0
   canvas: 0
+  canvas_tools: 0
   ckeditor5: 0
   consumers: 0
   contextual: 0
@@ -27,6 +28,7 @@ module:
   manage_display: 0
   mcp_server: 0
   mcp_server_oauth: 0
+  mcp_server_tool_bridge: 0
   media: 0
   media_library: 0
   menu_link_content: 0
@@ -59,6 +61,7 @@ module:
   text: 0
   token: 0
   token_or: 0
+  tool: 0
   toolbar: 0
   user: 0
   yoast_seo: 0

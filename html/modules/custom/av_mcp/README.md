@@ -28,6 +28,50 @@ publish:
 
 Neither tool publishes, deletes or changes who owns content.
 
+## Canvas tools
+
+Canvas pages (the landing pages built with Drupal Canvas) are written through
+[Canvas Tools](https://www.drupal.org/project/canvas_tools), exposed by the
+[MCP Server Tool Bridge](https://www.drupal.org/project/mcp_server_tool_bridge)
+as `tool_api__canvas_*` tools. Every change goes to the page's Canvas
+auto-save draft. A new page is created unpublished, and nothing goes live
+until someone with `publish auto-saves` reviews and publishes the draft in the
+Canvas editor. The draft is shared with the editor: edits made there and over
+MCP land in the same draft.
+
+Each tool is an `mcp_tool_config` entity in `config/sync`. These are on:
+
+| Tool | Needs |
+|---|---|
+| `canvas_create_page` | `mcp:canvas_create`, `mcp:canvas_alias` |
+| `canvas_update_page_metadata` | `mcp:canvas_edit`, `mcp:canvas_alias` |
+| `canvas_add_component`, `canvas_add_components`, `canvas_update_component_props`, `canvas_move_component`, `canvas_delete_component` | `mcp:canvas_edit` |
+| `canvas_list_components`, `canvas_get_component_schema`, `canvas_list_targets`, `canvas_get_page_tree`, `canvas_list_auto_saves` | `mcp:canvas_edit` |
+
+These are off, because they act on the live site or outside a page's draft:
+`canvas_publish_auto_saves` (publishes), `canvas_delete_page` (deletes a
+page), `canvas_discard_auto_save` (throws away a draft, which may hold edits
+made in the editor), `canvas_set_homepage` and `canvas_update_site_settings`
+(site settings), `canvas_set_default_page_variant` and
+`canvas_create_page_variant` (page templates), and
+`canvas_create_content_template`, `canvas_update_content_template` and
+`canvas_bind_component_props` (content templates). `CanvasToolsTest` fails
+when one of them is switched on, or when an update adds a tool.
+
+Known limits of Canvas Tools 1.0.0-beta3:
+
+- Only theme components (SDCs) and code components can be placed. Block
+  components, such as a views block, can't: place those in the editor.
+- `canvas_get_page_tree` lists the components of a page but not their prop
+  values, so read the text of a page by viewing it.
+- `canvas_add_components` adds all of the given components or none.
+- A token without the Canvas scopes still sees the Canvas tools in
+  `tools/list`, because the bridge lists a tool by the permission the tool
+  declares and Canvas Tools declares none; every call is refused.
+
+Canvas Tools builds on Canvas internals, so update `drupal/canvas` and
+`drupal/canvas_tools` together.
+
 ## Authentication
 
 The `/mcp` endpoint accepts only OAuth 2.1 bearer tokens issued by Simple
@@ -52,11 +96,23 @@ An umbrella grants all of its children, so `mcp:drafts` is its own umbrella
 rather than a child of `mcp`: a token granted only `mcp` can't write. The
 consent screen lists each requested umbrella on its own line.
 
+The Canvas tools need three more scopes, which mcp_server_oauth advertises
+from the tools' configuration:
+
+- `mcp:canvas_create`: `create canvas_page`
+- `mcp:canvas_edit`: `edit canvas_page`
+- `mcp:canvas_alias`: `create url aliases`, to set a page's URL
+
+They are scopes of their own, not children of an umbrella: an umbrella would
+put them under `mcp`, where every read-only token would gain them, and the
+bridge checks a tool's scopes by name, so a token holding only an umbrella
+would be refused. No scope grants `publish auto-saves`.
+
 A token is limited to the permissions its scopes grant that the user who
 authorized it also has. Authors have `access mcp server` and
 `grant simple_oauth codes`, so they can authorize clients, but an AI assistant
-can't do more than read content and write unpublished drafts even though
-authors can edit, publish and delete content. This also
+can't do more than read content, write unpublished drafts and change Canvas
+drafts even though authors can edit, publish and delete content. This also
 holds for an administrator role (`is_admin`), because no scope grants a role.
 
 User 1 is limited the same way only while core's super user policy is off.

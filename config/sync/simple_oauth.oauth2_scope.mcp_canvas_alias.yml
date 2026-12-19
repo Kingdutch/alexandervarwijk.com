@@ -1,0 +1,19 @@
+uuid: 2b62efab-0c27-4f26-9581-ea577962d0ad
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_canvas_alias
+name: 'mcp:canvas_alias'
+description: 'Set the URL of a Canvas page.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Set the URL of a Canvas page.'
+  refresh_token:
+    status: true
+    description: 'Set the URL of a Canvas page.'
+umbrella: false
+parent: null
+granularity_id: permission
+granularity_configuration:
+  permission: 'create url aliases'

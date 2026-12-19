@@ -12,8 +12,9 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * Advertises the OAuth scopes that MCP clients request.
  *
  * MCP clients pick the scope to request from the protected resource metadata.
- * mcp_server_oauth only lists scopes of Tool API bridge tools, which we don't
- * use, so without this clients request no scope and authorization fails.
+ * mcp_server_oauth only lists the scopes of Tool API bridge tools (the Canvas
+ * scopes), so without this clients don't request the scopes of av_mcp's own
+ * tools.
  */
 final class ResourceMetadataSubscriber implements EventSubscriberInterface {
 

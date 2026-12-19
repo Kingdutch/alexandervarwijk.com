@@ -1,0 +1,20 @@
+uuid: a42db21a-e9cb-4a75-9966-2a1ffa7b88b8
+langcode: en
+status: false
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: Swi07j6Sakm_Y0DyUTCEP6Un9K-himePQuyeXKPKcqg
+id: canvas_create_content_template
+tool_id: canvas_create_content_template
+description: null

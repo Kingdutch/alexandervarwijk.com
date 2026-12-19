@@ -1,0 +1,19 @@
+uuid: 6d392e34-fc67-46b5-b367-c282e4b21b47
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_canvas_create
+name: 'mcp:canvas_create'
+description: 'Create unpublished Canvas pages.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Create unpublished Canvas pages.'
+  refresh_token:
+    status: true
+    description: 'Create unpublished Canvas pages.'
+umbrella: false
+parent: null
+granularity_id: permission
+granularity_configuration:
+  permission: 'create canvas_page'

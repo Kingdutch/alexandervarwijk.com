@@ -1,0 +1,20 @@
+uuid: 6b94f751-db84-49f7-9b28-936cbf0e1fc8
+langcode: en
+status: false
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: Dl50rwFQqXOfDZHqA0KHO4LpLTbzGtPvhoZKbAb6EIM
+id: canvas_delete_page
+tool_id: canvas_delete_page
+description: null

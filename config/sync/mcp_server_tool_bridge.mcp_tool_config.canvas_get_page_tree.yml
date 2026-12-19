@@ -1,0 +1,20 @@
+uuid: 50b72b23-76d0-4736-8ebf-806a964b0573
+langcode: en
+status: true
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: aa_7NH5CaXPqSx0KwZNX5TlafCFgYrLvxLa7CO9Zfik
+id: canvas_get_page_tree
+tool_id: canvas_get_page_tree
+description: null
