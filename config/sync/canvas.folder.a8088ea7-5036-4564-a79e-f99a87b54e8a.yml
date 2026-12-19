@@ -1,0 +1,13 @@
+uuid: a8088ea7-5036-4564-a79e-f99a87b54e8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.content_recent-block_1
+    - canvas.component.block.views_block.posts-block_1
+name: 'Lists (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.content_recent-block_1
+  - block.views_block.posts-block_1

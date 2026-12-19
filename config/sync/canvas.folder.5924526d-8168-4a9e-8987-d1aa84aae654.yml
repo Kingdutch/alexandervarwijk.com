@@ -1,0 +1,17 @@
+uuid: 5924526d-8168-4a9e-8987-d1aa84aae654
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.marker.empty_slot
+    - canvas.component.marker.page_content
+    - canvas.component.sdc.av.clickable-area
+    - canvas.component.sdc.av.header
+name: Other
+configEntityTypeId: component
+weight: 0
+items:
+  - marker.empty_slot
+  - marker.page_content
+  - sdc.av.clickable-area
+  - sdc.av.header

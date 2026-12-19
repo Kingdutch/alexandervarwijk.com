@@ -1,0 +1,11 @@
+uuid: 6ae1546e-0bfe-4c20-92b3-0ee7fabe7e8e
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.navigation_shortcuts
+name: Shortcut
+configEntityTypeId: component
+weight: 0
+items:
+  - block.navigation_shortcuts

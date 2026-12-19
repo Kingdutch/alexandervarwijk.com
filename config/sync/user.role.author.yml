@@ -18,6 +18,7 @@ dependencies:
   module:
     - block
     - block_content
+    - canvas
     - contextual
     - file
     - layout_builder
@@ -57,6 +58,7 @@ permissions:
   - 'administer url aliases'
   - 'configure editable page node layout overrides'
   - 'create and edit custom blocks'
+  - 'create canvas_page'
   - 'create image media'
   - 'create media'
   - 'create page content'
@@ -112,6 +114,7 @@ permissions:
   - 'edit any talk content'
   - 'edit any titled_paragraphs block content'
   - 'edit any youtube_video media'
+  - 'edit canvas_page'
   - 'edit own image media'
   - 'edit own page content'
   - 'edit own post content'
@@ -123,6 +126,7 @@ permissions:
   - 'edit terms in talk_event'
   - 'edit terms in talk_types'
   - 'grant simple_oauth codes'
+  - 'publish auto-saves'
   - 'revert all revisions'
   - 'revert any image media revisions'
   - 'revert any slides_pdf media revisions'

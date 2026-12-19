@@ -1,0 +1,26 @@
+uuid: ccde03d1-948b-448c-b168-06336fcad900
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.posts
+  module:
+    - views
+active_version: 65c25cebe410f608
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:posts-block_1'
+        label: Posts
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: Posts
+id: block.views_block.posts-block_1
+provider: views
+source: block
+source_local_id: 'views_block:posts-block_1'

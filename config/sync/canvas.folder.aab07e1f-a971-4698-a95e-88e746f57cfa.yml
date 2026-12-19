@@ -1,0 +1,11 @@
+uuid: aab07e1f-a971-4698-a95e-88e746f57cfa
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.user_login_block
+name: Forms
+configEntityTypeId: component
+weight: 0
+items:
+  - block.user_login_block

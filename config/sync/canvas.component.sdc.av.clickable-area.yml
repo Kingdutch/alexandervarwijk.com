@@ -1,0 +1,31 @@
+uuid: 944781bc-73b0-4b59-adb6-4a3b61f6928b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - av
+active_version: d0c9b6ccd7c3b168
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        element:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions:
+        body:
+          title: Body
+          description: 'The contents of the area'
+label: 'Clickable Area'
+id: sdc.av.clickable-area
+provider: av
+source: sdc
+source_local_id: 'av:clickable-area'
