@@ -17,7 +17,7 @@ info-banner:
 
 pdf-dist:
   remote: https://github.com/mozilla/pdf.js/
-  version: 5.1.91
+  version: 6.5.438
   license:
     name: Apache License 2.0
     url: https://github.com/mozilla/pdf.js/blob/master/LICENSE
@@ -35,7 +35,7 @@ pdf-dist:
 
 pdf-dist-worker:
   remote: https://github.com/mozilla/pdf.js/
-  version: 5.1.91
+  version: 6.5.438
   license:
     name: Apache License 2.0
     url: https://github.com/mozilla/pdf.js/blob/master/LICENSE
