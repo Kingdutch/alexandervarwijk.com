@@ -1,0 +1,7 @@
+name: AV Sitemap
+description: Keeps pages that shouldn't be found, such as the resume, out of the sitemap.
+type: module
+core_version_requirement: ^11 || ^12
+dependencies:
+  - drupal:path_alias
+  - simple_sitemap:simple_sitemap
