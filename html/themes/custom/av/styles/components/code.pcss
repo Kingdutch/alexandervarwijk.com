@@ -1,0 +1,31 @@
+/*
+ * Overrides for js/hljs.css (highlight.js's GitHub adaptive theme, light and
+ * dark), loaded after it in the av/hljs library. The code block takes its
+ * background from the tokens; the colours below are GitHub's that fall
+ * short of AA contrast on it, made darker (light) or lighter (dark).
+ */
+pre code.hljs {
+  padding: 0;
+  color: var(--color-ink);
+  background: none;
+}
+
+.hljs-built_in,
+.hljs-symbol {
+  color: light-dark(#b45309, #ffa657);
+}
+
+.hljs-addition {
+  color: light-dark(#1a7f37, #aff5b4);
+}
+
+.hljs-section {
+  color: light-dark(#005cc5, #79c0ff);
+}
+
+/* The theme sets its own color-scheme on :root; keep print light. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}

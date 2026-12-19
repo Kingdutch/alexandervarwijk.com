@@ -1,8 +1,10 @@
 base:
   css:
+    base:
+      styles/base/fonts.css: {}
+      styles/base/tokens.css: {}
     theme:
       styles/base/global.css: {}
-      styles/base/color.css: {}
       styles/pages/resume.css: {}
 
 card:
@@ -80,3 +82,4 @@ hljs:
     theme:
       js/hljs.css:
         minified: true
+      styles/components/code.css: {}

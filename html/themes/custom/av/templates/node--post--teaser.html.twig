@@ -68,10 +68,10 @@
 } %}
   {% block body %}
     <div class="card-media">
-      {{ content.created }}
       {{ content.field_hero_image }}
     </div>
     <div class="card-content">
+      {{ content.created }}
       <h2><a data-expand-click-area href="{{ url }}" hreflang="{{ node.langcode.value }}">{{ node.label() }}</a></h2>
       {{ node.field_summary.isEmpty() ? content.body : content.field_summary }}
     </div>

@@ -1,112 +1,95 @@
+/* Listings of cards (posts, talks) use the full page width, in a grid. */
+.views-element-container > div:has(> .card) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  grid-gap: var(--s5);
+  gap: var(--s5);
+}
+.views-element-container > div:has(> .card) > :not(.card) {
+    grid-column: 1 / -1;
+  }
+.views-element-container > div:has(> .card) > form {
+    margin-bottom: var(--s2);
+  }
+
 .card {
   display: flex;
-  min-height: 12rem;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: .75rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 2px 4px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  transition: border-color 150ms ease;
 }
 
-.card.talk--teaser {
-  height: auto;
-  min-height: 10rem;
-}
+.card:hover,
+  .card:focus-within {
+    border-color: var(--color-accent);
+  }
 
-.card + .card {
-  margin: 1rem 0 0;
+@media (prefers-reduced-motion: reduce) {
+
+.card {
+    transition: none
 }
+  }
 
 .card-media {
-  flex: 0 0 220px;
-  position: relative;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--color-line);
 }
 
 .card-media img {
+    display: block;
     width: 100%;
     height: 100%;
     -o-object-fit: cover;
        object-fit: cover;
   }
 
-.card-media time {
-    position: absolute;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 0.5rem 0.75rem;
-    border-radius: 0 0 .5rem;
-    color: rgb(245, 245, 245);
-  }
-
 .card-content {
-  padding: 1rem;
-
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5);
 }
 
 .card-content time {
-    font-size: 0.85rem;
-    color: #666;
     display: block;
+    font-size: var(--step-small);
     font-weight: 500;
+    color: var(--color-muted);
   }
 
 .card-content h2 {
     margin: 0;
-    font-size: 1.5rem;
-    line-height: 1.3;
-  }
-
-.card-content h2 a {
-      text-decoration: none;
-    }
-
-.card-content time + h2 {
-    margin-top: .25rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
   }
 
 .card-content p {
-    margin: .5rem 0 0;
-    line-height: 1.6;
-    color: #444;
+    margin: 0;
+    color: var(--color-body-2);
   }
-
-@media (prefers-color-scheme: dark) {
-
-.card-content p {
-      color: #BDBDBD
-  }
-    }
 
 .card .metadata {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: .5rem;
+  gap: var(--s2);
+  margin-bottom: var(--s1);
+  font-size: var(--step-xs);
+  font-weight: 600;
 }
 
-.card .metadata div {
-    font-size: 0.85rem;
-    font-weight: 500;
-    background-color: #e9e9ed;
-    border-radius: 20px;
+.card .metadata > time {
+    flex-basis: 100%;
+  }
+
+.card .metadata > div {
     display: inline-block;
-    padding: .25rem .5rem;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    color: var(--color-body-2);
+    background-color: var(--color-tag-bg);
   }
-
-@media (prefers-color-scheme: dark) {
-
-.card .metadata div {
-      background-color: #333338
-  }
-    }
-
-.card .metadata + h2 {
-  margin-top: 1rem;
-}
-
-@media (max-width: 48rem) {
-  .card {
-    flex-direction: column;
-    height: auto;
-  }
-
-    .card .card-media {
-      flex-grow: 1;
-    }
-}
