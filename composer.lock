@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cf3d7c34a0a03681937f3deeaa346320",
+    "content-hash": "3ee1cb7c29b207fff33106ed7f7cb6d7",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1983,26 +1983,26 @@
         },
         {
             "name": "drupal/save_edit",
-            "version": "2.2.1",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/save_edit.git",
-                "reference": "2.2.1"
+                "reference": "3.0.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/save_edit-2.2.1.zip",
-                "reference": "2.2.1",
-                "shasum": "8112a44f0e147cbbf9466e80a374862614172f0b"
+                "url": "https://ftp.drupal.org/files/projects/save_edit-3.0.0.zip",
+                "reference": "3.0.0",
+                "shasum": "7e752d4b30311fe2cfc8832c9a407a9530574d48"
             },
             "require": {
-                "drupal/core": "^10 || ^11"
+                "drupal/core": "^11.2 || ^12"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.2.1",
-                    "datestamp": "1787768829",
+                    "version": "3.0.0",
+                    "datestamp": "1789082518",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -2040,7 +2040,7 @@
                 "source": "http://cgit.drupalcode.org/save_edit",
                 "issues": "http://drupal.org/project/issues/save_edit"
             },
-            "published-time": "2026-08-26T18:26:48+00:00"
+            "published-time": "2026-09-10T23:21:37+00:00"
         },
         {
             "name": "drupal/scheduler",
