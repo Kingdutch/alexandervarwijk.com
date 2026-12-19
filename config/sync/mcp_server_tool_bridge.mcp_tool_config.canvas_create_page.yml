@@ -1,0 +1,21 @@
+uuid: f82e0d23-0881-41bf-8e8d-44d41289dc00
+langcode: en
+status: true
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_create'
+      - 'mcp:canvas_alias'
+_core:
+  default_config_hash: rNBAa2_hJ476Ez1nx4UEElO05fdgibNsaXYUil_bTKk
+id: canvas_create_page
+tool_id: canvas_create_page
+description: null

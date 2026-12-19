@@ -1,0 +1,20 @@
+uuid: 791a743d-84b0-45b7-bdee-5a83b2b1da0c
+langcode: en
+status: false
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: TTK9L19ZuWgptJI6VxY-bPGeHoMiBP6bfi7_MxuhDS4
+id: canvas_publish_auto_saves
+tool_id: canvas_publish_auto_saves
+description: null

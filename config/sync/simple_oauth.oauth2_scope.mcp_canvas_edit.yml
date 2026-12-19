@@ -1,0 +1,19 @@
+uuid: 9cbc3dea-b993-4731-9974-e5815a9dcfb9
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_canvas_edit
+name: 'mcp:canvas_edit'
+description: 'Change the drafts of Canvas pages, which go live only when published in the editor.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Change the drafts of Canvas pages, which go live only when published in the editor.'
+  refresh_token:
+    status: true
+    description: 'Change the drafts of Canvas pages, which go live only when published in the editor.'
+umbrella: false
+parent: null
+granularity_id: permission
+granularity_configuration:
+  permission: 'edit canvas_page'

@@ -1,0 +1,20 @@
+uuid: 7977c98a-80f4-476b-a584-aab0152caf9f
+langcode: en
+status: false
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: wX2KMSoYbhZZjiKZ75xnPDXI0jRxIKEA54gjdVp5UB4
+id: canvas_create_page_variant
+tool_id: canvas_create_page_variant
+description: null

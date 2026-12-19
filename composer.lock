@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c3e80931550c9282478f206b0a5e64f7",
+    "content-hash": "0cc944c3c757e9289a1bc93ea06e0a98",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1426,6 +1426,59 @@
             "published-time": "2026-12-16T18:46:13+00:00"
         },
         {
+            "name": "drupal/canvas_tools",
+            "version": "1.0.0-beta3",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/canvas_tools.git",
+                "reference": "1.0.0-beta3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/canvas_tools-1.0.0-beta3.zip",
+                "reference": "1.0.0-beta3",
+                "shasum": "68ded2af9cf4ab34ecec0a0918d1d33452ee130d"
+            },
+            "require": {
+                "drupal/canvas": "^1.7",
+                "drupal/core": "^11",
+                "drupal/tool": "^1.0.0-beta10",
+                "php": ">=8.3"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-beta3",
+                    "datestamp": "1796748622",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "mglaman",
+                    "homepage": "https://www.drupal.org/user/2416470"
+                }
+            ],
+            "description": "Tool API operations for building Drupal Canvas pages through the auto-save store.",
+            "homepage": "https://www.drupal.org/project/canvas_tools",
+            "keywords": [
+                "Actively maintained",
+                "Administration tools"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/canvas_tools",
+                "issues": "https://www.drupal.org/project/issues/canvas_tools"
+            },
+            "published-time": "2026-12-08T16:50:01+00:00"
+        },
+        {
             "name": "drupal/consumers",
             "version": "1.24.0",
             "source": {
@@ -2243,6 +2296,68 @@
             "published-time": "2026-12-18T21:45:14+00:00"
         },
         {
+            "name": "drupal/mcp_server_tool_bridge",
+            "version": "1.0.0-beta7",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/mcp_server_tool_bridge.git",
+                "reference": "1.0.0-beta7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/mcp_server_tool_bridge-1.0.0-beta7.zip",
+                "reference": "1.0.0-beta7",
+                "shasum": "b76991ae612454ae33320c4e46869b498af6a8d0"
+            },
+            "require": {
+                "drupal/core": "^11.1 || ^12",
+                "drupal/mcp_server": "^2.0.0-beta5",
+                "drupal/tool": "^1.0.0-rc1",
+                "mcp/sdk": "^0.10",
+                "php": "^8.3"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-beta7",
+                    "datestamp": "1797632373",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Beta releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Drupal\\mcp_server_tool_bridge\\": "src/"
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "e0ipso",
+                    "homepage": "https://www.drupal.org/user/550110"
+                },
+                {
+                    "name": "mglaman",
+                    "homepage": "https://www.drupal.org/user/2416470"
+                }
+            ],
+            "description": "Bridges Drupal Tool API tools into the MCP protocol via McpToolConfig entities.",
+            "homepage": "https://classic.drupal.org/project/mcp_server_tool_bridge",
+            "keywords": [
+                "Actively maintained",
+                "Artificial Intelligence (AI)"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/mcp_server_tool_bridge"
+            },
+            "published-time": "2026-12-18T22:19:12+00:00"
+        },
+        {
             "name": "drupal/metatag",
             "version": "2.2.8",
             "source": {
@@ -2946,6 +3061,85 @@
                 "source": "https://git.drupalcode.org/project/token_or"
             },
             "published-time": "2026-12-09T15:30:11+00:00"
+        },
+        {
+            "name": "drupal/tool",
+            "version": "1.0.0-rc1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/tool.git",
+                "reference": "1.0.0-rc1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/tool-1.0.0-rc1.zip",
+                "reference": "1.0.0-rc1",
+                "shasum": "8ec946573e122996429aacf2360330f0ac75b547"
+            },
+            "require": {
+                "drupal/core": "^10.5 || ^11",
+                "php": ">=8.2"
+            },
+            "require-dev": {
+                "drupal/ai": "^1.2.16",
+                "drupal/ai_agents": "^1.2"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-rc1",
+                    "datestamp": "1797438145",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "RC releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "ajits",
+                    "homepage": "https://www.drupal.org/user/981944"
+                },
+                {
+                    "name": "b_sharpe",
+                    "homepage": "https://www.drupal.org/user/2512258"
+                },
+                {
+                    "name": "jurgenhaas",
+                    "homepage": "https://www.drupal.org/user/168924"
+                },
+                {
+                    "name": "marcus_johansson",
+                    "homepage": "https://www.drupal.org/user/385947"
+                },
+                {
+                    "name": "mglaman",
+                    "homepage": "https://www.drupal.org/user/2416470"
+                },
+                {
+                    "name": "michaellander",
+                    "homepage": "https://www.drupal.org/user/636494"
+                },
+                {
+                    "name": "yautja_cetanu",
+                    "homepage": "https://www.drupal.org/user/626050"
+                }
+            ],
+            "description": "Provides a tool plugin for creating well defined actions.",
+            "homepage": "https://classic.drupal.org/project/tool",
+            "keywords": [
+                "Actively maintained",
+                "Administration tools"
+            ],
+            "support": {
+                "source": "https://drupal.org/project/tool",
+                "issues": "https://drupal.org/project/issues/tool"
+            },
+            "published-time": "2026-12-16T16:22:03+00:00"
         },
         {
             "name": "drupal/yoast_seo",
@@ -16204,10 +16398,13 @@
     "aliases": [],
     "minimum-stability": "RC",
     "stability-flags": {
+        "drupal/canvas_tools": 10,
         "drupal/field_group": 15,
         "drupal/mcp_server": 10,
         "drupal/mcp_server_oauth": 15,
-        "drupal/rabbit_hole": 10
+        "drupal/mcp_server_tool_bridge": 10,
+        "drupal/rabbit_hole": 10,
+        "drupal/tool": 5
     },
     "prefer-stable": true,
     "prefer-lowest": false,

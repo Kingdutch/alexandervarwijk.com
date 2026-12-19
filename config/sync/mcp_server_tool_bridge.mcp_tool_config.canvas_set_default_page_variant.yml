@@ -1,0 +1,20 @@
+uuid: dae1da4a-38a1-4d58-a0ab-c3bc19ae99f5
+langcode: en
+status: false
+dependencies:
+  module:
+    - mcp_server_oauth
+  enforced:
+    module:
+      - canvas_tools
+      - mcp_server_tool_bridge
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'mcp:canvas_edit'
+_core:
+  default_config_hash: wTuuWZcmYN635mPcow8AwOkzSXkY5lKmMX5tfNlrhD8
+id: canvas_set_default_page_variant
+tool_id: canvas_set_default_page_variant
+description: null

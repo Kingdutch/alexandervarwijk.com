@@ -150,7 +150,7 @@ abstract class McpKernelTestBase extends KernelTestBase {
   /**
    * Runs a tool as the current user.
    */
-  protected function executeTool(string $id, array $arguments): array {
+  protected function executeTool(string $id, array $arguments): mixed {
     $tool = $this->container->get('plugin.manager.mcp_server.tool')->createInstance($id);
     return $tool->execute($arguments, $this->createMock(ClientGateway::class));
   }
