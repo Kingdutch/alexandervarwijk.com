@@ -10,6 +10,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Uninstalls Shortcut alongside Simple Sitemap, as Drush's anonymous user.
+ *
+ * The site has shortcut links, which would block the uninstall.
  */
 #[Group('av_sitemap')]
 #[RunTestsInSeparateProcesses]
@@ -29,19 +31,29 @@ final class UninstallShortcutTest extends KernelTestBase {
   ];
 
   /**
-   * The post-update uninstalls Shortcut without the sitemap hook failing.
+   * The post-update deletes the links, then uninstalls Shortcut.
    */
   public function testPostUpdateUninstallsShortcut(): void {
     $this->installEntitySchema('shortcut');
     $this->installSchema('shortcut', ['shortcut_set_users']);
     $this->installSchema('user', ['users_data']);
-    $this->installSchema('simple_sitemap', ['simple_sitemap']);
+    $this->installSchema('simple_sitemap', ['simple_sitemap', 'simple_sitemap_entity_overrides']);
     $this->installConfig(['shortcut', 'simple_sitemap']);
-    $this->assertNotNull($this->container->get('entity_type.manager')->getStorage('shortcut_set')->load('default'));
+    $entity_type_manager = $this->container->get('entity_type.manager');
+    $this->assertNotNull($entity_type_manager->getStorage('shortcut_set')->load('default'));
+    foreach (['Add content' => 'internal:/node/add', 'All content' => 'internal:/admin/content'] as $title => $uri) {
+      $entity_type_manager->getStorage('shortcut')->create([
+        'shortcut_set' => 'default',
+        'title' => $title,
+        'link' => ['uri' => $uri],
+      ])->save();
+    }
     $this->assertTrue($this->container->get('current_user')->isAnonymous());
 
     $this->container->get('module_handler')->loadInclude('av_sitemap', 'php', 'av_sitemap.post_update');
-    av_sitemap_post_update_uninstall_shortcut();
+    $message = av_sitemap_post_update_uninstall_shortcut();
+
+    $this->assertSame('Deleted 2 shortcut links (Add content, All content) and uninstalled Shortcut.', $message);
 
     $this->assertFalse($this->container->get('module_handler')->moduleExists('shortcut'));
     $this->assertTrue($this->container->get('current_user')->isAnonymous());
