@@ -1,0 +1,33 @@
+.av-topic {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0 var(--s4);
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--color-line);
+  counter-increment: av-topic;
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  /* The number: navy on light, orange-marked on navy, never orange text on light. */
+  &::before {
+    content: counter(av-topic, decimal-leading-zero);
+    grid-row: span 2;
+    color: var(--color-accent);
+    font: var(--head-weight) 2rem / 1 var(--font-head);
+    font-stretch: var(--head-stretch);
+  }
+
+  & .av-topic__title {
+    font: 600 1.125rem / 1.4 var(--font-body);
+  }
+
+  & .av-topic__text {
+    color: var(--color-body-2);
+
+    & p {
+      margin: 0;
+    }
+  }
+}

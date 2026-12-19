@@ -1,0 +1,38 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Button
+group: 'Alexander Varwijk: Items'
+status: stable
+description: A pill-shaped link button. Place in Contact band (Buttons).
+props:
+  type: object
+  required:
+  - label
+  - url
+  - style
+  properties:
+    label:
+      type: string
+      title: Text
+      examples:
+      - Button
+    url:
+      type: string
+      title: URL
+      description: Such as /resume, https://… or mailto:…
+      format: uri-reference
+      examples:
+      - /
+    style:
+      type: string
+      title: Style
+      enum:
+      - primary
+      - secondary
+      meta:enum:
+        primary: Filled
+        secondary: Outline
+      examples:
+      - secondary
+libraryOverrides:
+  dependencies:
+  - av/design

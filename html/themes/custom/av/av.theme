@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\av\ComponentLists;
+
 function av_preprocess_html(array &$variables) {
   // Get current path.
   $current_path = \Drupal::service('path.current')->getPath();
@@ -66,4 +68,15 @@ function _av_render_array_has_code(array $element): bool {
   }
 
   return array_any($element, fn($child, $key) => !str_starts_with('#', $key) && is_array($child) && _av_render_array_has_code($child));
+}
+
+/**
+ * Implements hook_element_info_alter().
+ *
+ * Lets the design components list posts and talks, see ComponentLists.
+ */
+function av_element_info_alter(array &$info): void {
+  if (isset($info['component'])) {
+    array_unshift($info['component']['#pre_render'], [ComponentLists::class, 'preRender']);
+  }
 }

@@ -1,0 +1,53 @@
+.av-posts-list .av-posts-list__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 10rem 1fr auto;
+    grid-gap: var(--s2) var(--s6);
+    gap: var(--s2) var(--s6);
+    align-items: baseline;
+    padding: var(--s5) 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+    .av-posts-list .av-posts-list__item:last-child {
+      border-bottom: 1px solid var(--color-line);
+    }
+  .av-posts-list time {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+  .av-posts-list h3 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+  /* The whole row is the link; "Read →" is its visible cue. */
+  .av-posts-list h3 a {
+      --av-a: var(--color-ink);
+
+      text-decoration: none;
+    }
+  .av-posts-list h3 a::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+      }
+  .av-posts-list .av-posts-list__item:hover h3 a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-link-underline);
+  }
+  .av-posts-list p {
+    margin-top: var(--s2);
+  }
+
+@media (max-width: 40rem) {
+  .av-posts-list .av-posts-list__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+    .av-posts-list .av-posts-list__item .av-arrow-link {
+      display: none;
+    }
+}

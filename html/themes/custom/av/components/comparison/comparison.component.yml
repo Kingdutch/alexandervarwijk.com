@@ -1,0 +1,58 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Before and after
+group: 'Alexander Varwijk: Items'
+status: stable
+description: A card with a before/after line diagram in the style of the slides, such as cycle time. Place
+  in Results (Stories).
+props:
+  type: object
+  required:
+  - title
+  - before_value
+  - before_text
+  - after_value
+  - after_text
+  - label
+  properties:
+    title:
+      type: string
+      title: Title
+      description: Line at the top of the card.
+      examples:
+      - Before and after
+    before_value:
+      type: integer
+      title: Before value
+      description: Sets the length of the before line.
+      minimum: 1
+      examples:
+      - 10
+    before_text:
+      type: string
+      title: Before text
+      description: Caption of the before line, such as "35 days · σ 60 days".
+      examples:
+      - Before
+    after_value:
+      type: integer
+      title: After value
+      description: Sets the length of the after line.
+      minimum: 1
+      examples:
+      - 5
+    after_text:
+      type: string
+      title: After text
+      description: Caption of the after line.
+      examples:
+      - After
+    label:
+      type: string
+      title: Accessible description
+      description: 'Read by screen readers instead of the diagram, such as "Cycle time: 35 days before,
+        7 days after".'
+      examples:
+      - Before and after
+libraryOverrides:
+  dependencies:
+  - av/design

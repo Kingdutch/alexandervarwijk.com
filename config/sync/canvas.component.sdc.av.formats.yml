@@ -1,0 +1,57 @@
+uuid: 8c7b0567-b2c6-4d7d-971e-968f95472ba2
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+  theme:
+    - av
+active_version: 61c9674e21b51541
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        kicker:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        heading:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'Section heading'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        surface:
+          required: true
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: navy
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions:
+        formats:
+          title: Formats
+          description: 'Format components, up to five in a row.'
+label: Formats
+id: sdc.av.formats
+provider: av
+source: sdc
+source_local_id: 'av:formats'

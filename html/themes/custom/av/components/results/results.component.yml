@@ -1,0 +1,55 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Results
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: 'Section of results: a heading, a row of big numbers (Result), and a row of a diagram (Before
+  and after) with story cards.'
+props:
+  type: object
+  required:
+  - heading
+  - surface
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Small line above the heading. Optional.
+    heading:
+      type: string
+      title: Heading
+      examples:
+      - Section heading
+    link_label:
+      type: string
+      title: Link text
+      description: Arrow link beside the heading; shown only with a link URL. Optional.
+    link_url:
+      type: string
+      title: Link URL
+      description: Where the arrow link goes. Optional.
+      format: uri-reference
+    surface:
+      type: string
+      title: Surface
+      description: 'The background: the page colour, the blue-grey band, or navy. Dark mode turns page
+        and band navy.'
+      enum:
+      - page
+      - band
+      - navy
+      meta:enum:
+        page: Page
+        band: Band (blue-grey)
+        navy: Navy
+      examples:
+      - page
+slots:
+  results:
+    title: Numbers
+    description: Result components, four in a row on desktop.
+  stories:
+    title: Stories
+    description: A Before and after diagram first, then Story cards. Optional.
+libraryOverrides:
+  dependencies:
+  - av/design

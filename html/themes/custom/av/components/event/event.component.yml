@@ -1,0 +1,22 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Event
+group: 'Alexander Varwijk: Items'
+status: stable
+description: An event name with an optional note, such as ×4. Place in Latest talks (Events).
+props:
+  type: object
+  required:
+  - name
+  properties:
+    name:
+      type: string
+      title: Name
+      examples:
+      - Event name
+    note:
+      type: string
+      title: Note
+      description: Small text after the name, such as ×4 or keynote. Optional.
+libraryOverrides:
+  dependencies:
+  - av/design

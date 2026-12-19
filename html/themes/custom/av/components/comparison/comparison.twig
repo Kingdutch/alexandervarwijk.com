@@ -1,0 +1,22 @@
+{#
+  Before and after as two lines in the style of the slides: a circle start,
+  a line as long as the value, a square end. The longer line spans the card.
+#}
+{% set max = max(before_value, after_value) %}
+{% set before_end = 122 + (before_value / max * 386)|round %}
+{% set after_end = 122 + (after_value / max * 386)|round %}
+<figure{{ attributes.addClass('av-ds', 'av-card', 'av-comparison') }}>
+  <figcaption class="av-kicker">{{ title }}</figcaption>
+  <svg viewBox="0 0 560 230" fill="none" stroke-width="4" role="img" aria-label="{{ label }}">
+    <text x="0" y="40" class="av-comparison__muted" font-size="15" font-weight="700" letter-spacing="2">BEFORE</text>
+    <circle cx="104" cy="35" r="13" class="av-comparison__ink"/>
+    <line x1="122" y1="35" x2="{{ before_end - 4 }}" y2="35" class="av-comparison__line"/>
+    <rect x="{{ before_end }}" y="22" width="26" height="26" class="av-comparison__ink"/>
+    <text x="{{ min(before_end + 40, 400) }}" y="72" class="av-comparison__muted" font-size="17">{{ before_text }}</text>
+    <text x="0" y="150" class="av-comparison__ink" font-size="15" font-weight="700" letter-spacing="2">AFTER</text>
+    <circle cx="104" cy="145" r="13" class="av-comparison__ink"/>
+    <line x1="122" y1="145" x2="{{ after_end - 4 }}" y2="145" class="av-comparison__accent"/>
+    <rect x="{{ after_end }}" y="132" width="26" height="26" class="av-comparison__accent-fill"/>
+    <text x="{{ min(after_end + 42, 400) }}" y="{{ after_end > 360 ? 182 : 151 }}" class="av-comparison__ink" font-size="17">{{ after_text }}</text>
+  </svg>
+</figure>

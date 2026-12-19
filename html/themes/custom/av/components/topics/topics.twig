@@ -1,0 +1,6 @@
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-topics') }}>
+  <div class="av-wrap">
+    {% include '@av/partials/av-section-head.html.twig' %}
+    <ol class="av-topics__list">{% block topics %}{% endblock %}</ol>
+  </div>
+</section>

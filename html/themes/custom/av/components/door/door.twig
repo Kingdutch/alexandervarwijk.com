@@ -1,0 +1,6 @@
+{% set tag = link_url ? 'a' : 'div' %}
+<{{ tag }}{{ attributes.addClass('av-ds', 'av-card', 'av-door') }}{% if link_url %} href="{{ link_url }}"{% endif %}>
+  <strong class="av-display av-h3">{{ title }}</strong>
+  {% if text %}<span class="av-door__text">{{ text }}</span>{% endif %}
+  {% if link_label and link_url %}<span class="av-arrow-link">{{ link_label }} →</span>{% endif %}
+</{{ tag }}>

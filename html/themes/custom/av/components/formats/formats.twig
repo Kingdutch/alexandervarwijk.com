@@ -1,0 +1,6 @@
+<section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-formats') }}>
+  <div class="av-wrap">
+    {% include '@av/partials/av-section-head.html.twig' %}
+    <ul class="av-formats__list">{% block formats %}{% endblock %}</ul>
+  </div>
+</section>

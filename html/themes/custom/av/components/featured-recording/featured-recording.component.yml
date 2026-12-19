@@ -1,0 +1,36 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Featured recording
+group: 'Alexander Varwijk: Items'
+status: stable
+description: A large link to a recording, with a cover and a play mark. Place in Hero (Side) or anywhere.
+props:
+  type: object
+  required:
+  - title
+  - url
+  properties:
+    title:
+      type: string
+      title: Title
+      description: Read by screen readers as the link text.
+      examples:
+      - Recording
+    url:
+      type: string
+      title: URL
+      description: The recording or the talk page.
+      format: uri-reference
+      examples:
+      - /talks
+    cover:
+      $ref: json-schema-definitions://canvas.module/image
+      type: object
+      title: Cover
+      description: 'A slide title page. Optional: without it, a navy cover with the title.'
+    caption:
+      type: string
+      title: Caption
+      description: Line under the cover, such as event and year. Optional.
+libraryOverrides:
+  dependencies:
+  - av/design

@@ -1,0 +1,61 @@
+uuid: 04c0b632-2a7b-4073-b7ff-6f4189c66012
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.canvas_html_inline
+  module:
+    - text
+  theme:
+    - av
+active_version: d680b8e6b2895d77
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        value:
+          required: true
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: '0'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        unit:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        text:
+          required: true
+          field_type: text
+          field_storage_settings: {  }
+          field_instance_settings:
+            allowed_formats:
+              - canvas_html_inline
+          field_widget: text_textfield
+          default_value:
+            -
+              value: '<p>What the number means.</p>'
+              format: canvas_html_inline
+          expression: ℹ︎text␟processed
+          derived_schema_metadata:
+            string_shape:
+              contentMediaType: text/html
+              x-formatting-context: inline
+    fallback_metadata:
+      slot_definitions: {  }
+label: Result
+id: sdc.av.result
+provider: av
+source: sdc
+source_local_id: 'av:result'

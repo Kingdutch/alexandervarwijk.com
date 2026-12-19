@@ -1,0 +1,69 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Hero
+group: 'Alexander Varwijk: Sections'
+status: stable
+description: 'Navy page opening: kicker, large heading with a highlighted line, lead text, two buttons,
+  a portrait (or a featured recording in its place), optional numbers and a note line under it.'
+props:
+  type: object
+  required:
+  - heading
+  properties:
+    kicker:
+      type: string
+      title: Kicker
+      description: Small line above the heading, such as the job title. Optional.
+    heading:
+      type: string
+      title: Heading
+      description: The first line of the page heading (h1).
+      examples:
+      - Page heading
+    highlight:
+      type: string
+      title: Highlighted line
+      description: Second line of the heading, underlined in orange. Optional.
+    lead:
+      type: string
+      title: Lead
+      description: One or two sentences under the heading. Optional.
+    primary_label:
+      type: string
+      title: Primary button text
+      description: Optional; shown only with its URL.
+    primary_url:
+      type: string
+      title: Primary button URL
+      description: Optional.
+      format: uri-reference
+    secondary_label:
+      type: string
+      title: Secondary button text
+      description: Optional; shown only with its URL.
+    secondary_url:
+      type: string
+      title: Secondary button URL
+      description: Optional.
+      format: uri-reference
+    portrait:
+      $ref: json-schema-definitions://canvas.module/image
+      type: object
+      title: Portrait
+      description: 'Square portrait at the right, with an orange frame. Optional: leave empty to use the
+        side slot instead.'
+    note:
+      type: string
+      title: Note line
+      description: A line under the hero, such as who uses the product. Bold allowed. Optional.
+      contentMediaType: text/html
+      x-formatting-context: inline
+slots:
+  stats:
+    title: Numbers
+    description: Optional Result components shown under the buttons, such as talk counts.
+  aside:
+    title: Side
+    description: Shown at the right when there is no portrait, such as a Featured recording.
+libraryOverrides:
+  dependencies:
+  - av/design

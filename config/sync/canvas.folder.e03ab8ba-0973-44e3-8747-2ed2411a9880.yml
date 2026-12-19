@@ -1,0 +1,31 @@
+uuid: e03ab8ba-0973-44e3-8747-2ed2411a9880
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.av.bio
+    - canvas.component.sdc.av.callout
+    - canvas.component.sdc.av.contact-band
+    - canvas.component.sdc.av.formats
+    - canvas.component.sdc.av.hero
+    - canvas.component.sdc.av.posts-list
+    - canvas.component.sdc.av.results
+    - canvas.component.sdc.av.split
+    - canvas.component.sdc.av.talks-highlight
+    - canvas.component.sdc.av.timeline
+    - canvas.component.sdc.av.topics
+name: 'Alexander Varwijk: Sections'
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.av.bio
+  - sdc.av.callout
+  - sdc.av.contact-band
+  - sdc.av.formats
+  - sdc.av.hero
+  - sdc.av.posts-list
+  - sdc.av.results
+  - sdc.av.split
+  - sdc.av.talks-highlight
+  - sdc.av.timeline
+  - sdc.av.topics
