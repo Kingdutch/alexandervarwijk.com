@@ -9,6 +9,10 @@ enforce_prop_schemas: true
 libraries:
   - av/base
 
+libraries-extend:
+  navigation/internal.navigation:
+    - av/navigation
+
 regions:
   header: Header
   breadcrumb: Breadcrumb
