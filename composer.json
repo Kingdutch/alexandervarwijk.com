@@ -14,7 +14,6 @@
     "drupal/core": "^11",
     "drupal/core-composer-scaffold": "^11",
     "drupal/field_group": "^4@alpha",
-    "drupal/gin": "^5",
     "drupal/manage_display": "^3.0",
     "drupal/mcp_server": "^2@beta",
     "drupal/mcp_server_oauth": "^1@alpha",
