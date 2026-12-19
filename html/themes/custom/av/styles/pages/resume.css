@@ -11,8 +11,6 @@
   }
 
   body.path-resume {
-    --gin-toolbar-y-offset: 0;
-
     padding-top: 0;
   }
 }

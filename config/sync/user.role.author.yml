@@ -24,15 +24,14 @@ dependencies:
     - layout_builder
     - mcp_server
     - media
+    - navigation
     - node
     - path
     - save_edit
     - scheduler
-    - shortcut
     - simple_oauth
     - system
     - taxonomy
-    - toolbar
     - yoast_seo
 id: author
 label: Author
@@ -46,11 +45,10 @@ permissions:
   - 'access files overview'
   - 'access mcp server'
   - 'access media overview'
-  - 'access shortcuts'
+  - 'access navigation'
   - 'access site in maintenance mode'
   - 'access site reports'
   - 'access taxonomy overview'
-  - 'access toolbar'
   - 'access user profiles'
   - 'administer blocks'
   - 'administer menu'
@@ -72,7 +70,6 @@ permissions:
   - 'create titled_paragraphs block content'
   - 'create url aliases'
   - 'create youtube_video media'
-  - 'customize shortcut links'
   - 'delete all revisions'
   - 'delete any image media'
   - 'delete any image media revisions'
