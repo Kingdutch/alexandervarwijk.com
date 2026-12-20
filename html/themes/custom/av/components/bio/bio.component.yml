@@ -2,8 +2,8 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schema
 name: Bio and photo
 group: 'Alexander Varwijk: Sections'
 status: stable
-description: Speaker bio with Short and Long buttons and a Copy button, a headshot with a download button,
-  and a link. Can sit in a Two columns section.
+description: Speaker bio in first and third person, short and long, with switches between them and a
+  Copy button, a headshot with a download button, and a link. Can sit in a Two columns section.
 props:
   type: object
   required:
@@ -31,16 +31,28 @@ props:
       format: uri-reference
     short:
       type: string
-      title: Short bio
-      description: Shown first.
+      title: Short bio, first person
+      description: Shown first when there is no third-person bio.
       contentMediaType: text/html
       x-formatting-context: block
       examples:
       - <p>Short bio.</p>
     long:
       type: string
-      title: Long bio
-      description: 'Shown with the Long button. Optional: without it there are no Short/Long buttons.'
+      title: Long bio, first person
+      description: 'Shown with the Long button. Optional: without a long bio there are no Short/Long buttons.'
+      contentMediaType: text/html
+      x-formatting-context: block
+    short_third_person:
+      type: string
+      title: Short bio, third person
+      description: 'Shown first. Optional: without a third-person bio there are no person buttons.'
+      contentMediaType: text/html
+      x-formatting-context: block
+    long_third_person:
+      type: string
+      title: Long bio, third person
+      description: Shown with the Long button while Third person is chosen. Optional.
       contentMediaType: text/html
       x-formatting-context: block
     headshot:
