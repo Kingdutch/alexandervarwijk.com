@@ -29,12 +29,12 @@
       background: var(--color-ink);
       color: var(--color-surface);
     }
-  /* Copy is an action, not an option: a button of its own, on the right. */
-  .av-bio .av-bio__copy {
+  /* Copy is an action, not an option: a button of its own, under the text. */
+  .av-bio .av-bio__copy:not([hidden]) {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--s3);
-    margin-left: auto;
   }
   .av-bio .av-bio__copy .av-btn {
     padding: .65rem 1rem;

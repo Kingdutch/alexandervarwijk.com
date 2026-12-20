@@ -27,20 +27,20 @@
             <button type="button" data-av-bio-length="long" aria-pressed="false">Long</button>
           </div>
         {% endif %}
-        <div class="av-bio__copy">
-          <span class="av-bio__status" role="status"></span>
-          <button type="button" class="av-btn av-btn--secondary" data-av-bio-copy>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-              <rect x="8" y="8" width="13" height="13" rx="2"/>
-              <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
-            </svg>
-            Copy bio
-          </button>
-        </div>
       </div>
       {% for snippet in snippets %}
         <div class="av-bio__text" data-av-bio="{{ snippet.person }}-{{ snippet.length }}"{{ loop.first ? '' : ' hidden' }}>{{ snippet.text }}</div>
       {% endfor %}
+      <div class="av-bio__copy" hidden>
+        <button type="button" class="av-btn av-btn--secondary" data-av-bio-copy>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+          </svg>
+          Copy bio
+        </button>
+        <span class="av-bio__status" role="status"></span>
+      </div>
       {% if headshot.src %}
         <div class="av-bio__headshot">
           <img src="{{ file_url(headshot.src) }}" alt="{{ headshot.alt }}" width="72" height="72">
