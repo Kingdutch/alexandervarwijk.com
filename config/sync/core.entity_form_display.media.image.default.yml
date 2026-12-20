@@ -3,11 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.media.image.field_media_credit
     - field.field.media.image.field_media_image
+    - field.field.media.image.field_media_source
     - image.style.thumbnail
     - media.type.image
   module:
     - image
+    - link
     - path
 id: media.image.default
 targetEntityType: media
@@ -20,6 +23,14 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_media_credit:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Photo by Jane Doe on Unsplash'
+    third_party_settings: {  }
   field_media_image:
     type: image_image
     weight: 0
@@ -27,6 +38,14 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_media_source:
+    type: link_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_url: 'https://unsplash.com/photos/…'
+      placeholder_title: ''
     third_party_settings: {  }
   name:
     type: string_textfield

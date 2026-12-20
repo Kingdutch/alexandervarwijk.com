@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\av\ComponentLists;
+use Drupal\av\ImageCredits;
 use Drupal\av\TalksArchive;
 
 function av_preprocess_html(array &$variables) {
@@ -38,6 +39,11 @@ function av_preprocess_node(array &$variables) : void {
   $node = $variables['node'];
   if ($node->bundle() === 'talk' && $variables['view_mode'] === 'teaser') {
     $variables['cover'] = ComponentLists::talkCover($node);
+  }
+
+  // Credits for the post's images go after its body, not under the hero.
+  if ($node->bundle() === 'post' && $variables['view_mode'] === 'full') {
+    $variables['content']['image_credits'] = ImageCredits::build($node) + ['#weight' => 100];
   }
 }
 

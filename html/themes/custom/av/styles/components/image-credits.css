@@ -1,0 +1,30 @@
+/* The "Image credits" line at the end of a post: small and quiet. */
+.image-credits {
+  margin-top: 2rem;
+  margin-top: var(--s6, 2rem);
+  padding-top: .75rem;
+  padding-top: var(--s3, .75rem);
+  border-top: 1px solid #dfe3ea;
+  border-top: 1px solid var(--color-line, #dfe3ea);
+  color: #586172;
+  color: var(--color-muted, #586172);
+  font-size: .8125rem;
+  font-size: var(--step-xs, .8125rem);
+  line-height: 1.5;
+
+  /* Also when visited: the dark scheme colours visited links globally. */
+}
+@media (prefers-color-scheme: dark) {
+.image-credits {
+    border-top-color: rgba(255, 255, 255, 0.16);
+    border-top-color: var(--color-line, rgba(255, 255, 255, 0.16));
+    color: #b4bac6;
+    color: var(--color-muted, #b4bac6)
+}
+  }
+.image-credits a,
+  .image-credits a:visited {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }

@@ -1,0 +1,21 @@
+uuid: d95c7986-b765-4f9a-8688-12ad58c7d9b6
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_media_credit
+field_name: field_media_credit
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

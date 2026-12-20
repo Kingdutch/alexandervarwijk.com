@@ -62,7 +62,7 @@ final class MediaToolsTest extends McpKernelTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->enableModules(['media']);
+    $this->enableModules(['link', 'media']);
     $this->installEntitySchema('file');
     $this->installEntitySchema('media');
     $this->installSchema('file', ['file_usage']);
@@ -73,6 +73,10 @@ final class MediaToolsTest extends McpKernelTestBase {
     MediaType::create($sync->read('media.type.image'))->save();
     FieldStorageConfig::create($sync->read('field.storage.media.field_media_image'))->save();
     FieldConfig::create($sync->read('field.field.media.image.field_media_image'))->save();
+    foreach (['field_media_credit', 'field_media_source'] as $field_name) {
+      FieldStorageConfig::create($sync->read("field.storage.media.$field_name"))->save();
+      FieldConfig::create($sync->read("field.field.media.image.$field_name"))->save();
+    }
     foreach (['mcp_media', 'mcp_media_read'] as $id) {
       Oauth2Scope::create($sync->read("simple_oauth.oauth2_scope.$id"))->save();
     }
@@ -153,11 +157,14 @@ final class MediaToolsTest extends McpKernelTestBase {
       'name' => 'Portrait',
       'alt' => 'Alexander smiling',
       'credit' => 'Photo by Jane Doe on Unsplash',
+      'source_url' => 'https://unsplash.com/photos/abc',
     ]);
 
     $media = Media::load($result['id']);
     $this->assertSame('image', $media->bundle());
-    $this->assertSame('Portrait (Photo by Jane Doe on Unsplash)', $media->getName());
+    $this->assertSame('Portrait', $media->getName());
+    $this->assertSame('Photo by Jane Doe on Unsplash', $media->get('field_media_credit')->value);
+    $this->assertSame('https://unsplash.com/photos/abc', $media->get('field_media_source')->uri);
     $this->assertSame((int) $this->author->id(), (int) $media->getOwnerId());
     $this->assertSame('Alexander smiling', $media->get('field_media_image')->alt);
     $file = $media->get('field_media_image')->entity;
@@ -170,6 +177,58 @@ final class MediaToolsTest extends McpKernelTestBase {
     // The connection is pinned to the address that was checked.
     $this->assertSame(['images.unsplash.com:443:151.101.2.208'], $this->requests[0]['options']['curl'][CURLOPT_RESOLVE]);
     $this->assertFalse($this->requests[0]['options']['allow_redirects']);
+  }
+
+  /**
+   * Without a credit or source the fields stay empty; a source must be https.
+   */
+  public function testCreditOptional(): void {
+    $this->setCurrentToken(['mcp', 'mcp:media']);
+    foreach (['http://unsplash.com/photos/abc', 'javascript:alert(1)', 'unsplash.com/photos/abc'] as $source_url) {
+      try {
+        $this->executeTool('media_upload', [
+          'url' => self::URL,
+          'name' => 'Refused',
+          'alt' => 'Alt',
+          'source_url' => $source_url,
+        ]);
+        $this->fail("media_upload accepted the source $source_url.");
+      }
+      catch (ToolCallException $e) {
+        $this->assertStringContainsString('"source_url" must be an https link', $e->getMessage());
+      }
+    }
+    // A refused source fetches nothing.
+    $this->assertSame([], $this->requests);
+
+    $this->responses->append(new Response(200, ['Content-Type' => 'image/png'], $this->png()));
+    $arguments = ['url' => self::URL, 'name' => 'Plain', 'alt' => 'Alt', 'credit' => ' '];
+    $result = $this->executeTool('media_upload', $arguments);
+    $media = Media::load($result['id']);
+    $this->assertSame('Plain', $media->getName());
+    $this->assertTrue($media->get('field_media_credit')->isEmpty());
+    $this->assertTrue($media->get('field_media_source')->isEmpty());
+  }
+
+  /**
+   * An image above the field's maximum resolution is scaled down to fit.
+   */
+  public function testScaling(): void {
+    $this->setCurrentToken(['mcp', 'mcp:media']);
+    $this->responses->append(
+      new Response(200, ['Content-Type' => 'image/png'], $this->png(3000, 1500)),
+      new Response(200, ['Content-Type' => 'image/png'], $this->png(1200, 800)),
+    );
+
+    $large = Media::load($this->executeTool('media_upload', ['url' => self::URL, 'name' => 'Large', 'alt' => 'Alt'])['id']);
+    $item = $large->get('field_media_image')->first();
+    $this->assertSame([2560, 1280], [(int) $item->width, (int) $item->height]);
+    $this->assertSame([2560, 1280], array_slice(getimagesize($item->entity->getFileUri()), 0, 2));
+    $this->assertSame(filesize($item->entity->getFileUri()), (int) $item->entity->getSize());
+
+    $small = Media::load($this->executeTool('media_upload', ['url' => self::URL, 'name' => 'Small', 'alt' => 'Alt'])['id']);
+    $item = $small->get('field_media_image')->first();
+    $this->assertSame([1200, 800], [(int) $item->width, (int) $item->height]);
   }
 
   /**
@@ -312,10 +371,10 @@ final class MediaToolsTest extends McpKernelTestBase {
   }
 
   /**
-   * Returns a small PNG.
+   * Returns a PNG, 4×4 unless sized.
    */
-  private function png(): string {
-    $image = imagecreatetruecolor(4, 4);
+  private function png(int $width = 4, int $height = 4): string {
+    $image = imagecreatetruecolor($width, $height);
     ob_start();
     imagepng($image);
     return ob_get_clean();

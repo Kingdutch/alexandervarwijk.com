@@ -117,3 +117,40 @@ function av_mcp_post_update_body_summary_field(): string {
     $dropped,
   );
 }
+
+/**
+ * Adds the Credit and Source fields to images, and credits two Unsplash photos.
+ *
+ * Media 48 and 47 came from Unsplash; their file names name the
+ * photographers. This runs before config import, so it creates the fields
+ * as in config/sync, which config import then matches instead of deleting
+ * and recreating them. A credit that's already set is kept.
+ */
+function av_mcp_post_update_image_credits(): string {
+  $sync = \Drupal::service('config.storage.sync');
+  foreach (['field_media_credit', 'field_media_source'] as $field_name) {
+    if (!FieldStorageConfig::loadByName('media', $field_name)) {
+      FieldStorageConfig::create($sync->read("field.storage.media.$field_name"))->save();
+    }
+    if (!FieldConfig::loadByName('media', 'image', $field_name)) {
+      FieldConfig::create($sync->read("field.field.media.image.$field_name"))->save();
+    }
+  }
+
+  $credits = [
+    48 => ['ralph-hutter', 'Photo by Ralph Hutter on Unsplash'],
+    47 => ['andy-hermawan', 'Photo by Andy Hermawan on Unsplash'],
+  ];
+  $filled = [];
+  /** @var \Drupal\media\MediaInterface $media */
+  foreach (\Drupal::entityTypeManager()->getStorage('media')->loadMultiple(array_keys($credits)) as $id => $media) {
+    [$name, $credit] = $credits[$id];
+    // Only the image the credit is for, and only when it has no credit yet.
+    if ($media->bundle() !== 'image' || !str_contains($media->getName(), $name) || !$media->get('field_media_credit')->isEmpty()) {
+      continue;
+    }
+    $media->set('field_media_credit', $credit)->save();
+    $filled[] = $id;
+  }
+  return $filled ? 'Credited media ' . implode(', ', $filled) . '.' : 'No media needed a credit.';
+}
