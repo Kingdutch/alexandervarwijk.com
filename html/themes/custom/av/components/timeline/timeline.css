@@ -1,8 +1,15 @@
-.av-timeline .av-timeline__groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    grid-gap: var(--s6) var(--s5);
-    gap: var(--s6) var(--s5);
+/* Columns, not a grid: groups of any number and length fill them evenly. */
+  .av-timeline .av-timeline__groups {
+    -moz-columns: 14rem;
+         columns: 14rem;
+    -moz-column-gap: var(--s5);
+         column-gap: var(--s5);
+  }
+  .av-timeline .av-timeline__group {
+    page-break-inside: avoid;
+    -moz-column-break-inside: avoid;
+         break-inside: avoid;
+    padding-bottom: var(--s6);
   }
   .av-timeline .av-timeline__years {
     padding-bottom: var(--s3);

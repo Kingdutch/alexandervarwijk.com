@@ -1,8 +1,13 @@
 .av-timeline {
+  /* Columns, not a grid: groups of any number and length fill them evenly. */
   & .av-timeline__groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: var(--s6) var(--s5);
+    columns: 14rem;
+    column-gap: var(--s5);
+  }
+
+  & .av-timeline__group {
+    break-inside: avoid;
+    padding-bottom: var(--s6);
   }
 
   & .av-timeline__years {

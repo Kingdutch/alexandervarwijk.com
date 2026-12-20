@@ -6,15 +6,19 @@
  * Colours come from tokens.css; a navy section overrides the colour roles.
  */
 
-/* A page built from the components runs edge to edge. */
-main:has(.av-section) {
+/*
+ * A page built from the components runs edge to edge. .layout-container
+ * outranks global.pcss's page width and gutters on main.
+ */
+.layout-container > main:has(.av-section) {
+  max-width: none;
   padding: 0;
 }
-main:has(.av-section) > div {
+.layout-container > main:has(.av-section) > div {
     max-width: none;
   }
 /* What isn't a section (the page title, messages, tabs) keeps the page width. */
-main:has(.av-section) > div > div > :not(.av-section) {
+.layout-container > main:has(.av-section) > div > div > :not(.av-section) {
     max-width: var(--page);
     margin-right: auto;
     margin-left: auto;
