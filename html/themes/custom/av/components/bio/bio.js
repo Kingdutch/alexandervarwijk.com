@@ -53,7 +53,9 @@
           }
         });
 
-        card.querySelector('.av-bio__controls').hidden = false;
+        card.querySelectorAll('.av-bio__controls, .av-bio__copy').forEach((element) => {
+          element.hidden = false;
+        });
         show();
       });
     },

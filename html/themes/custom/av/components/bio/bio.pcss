@@ -34,12 +34,12 @@
     }
   }
 
-  /* Copy is an action, not an option: a button of its own, on the right. */
-  & .av-bio__copy {
+  /* Copy is an action, not an option: a button of its own, under the text. */
+  & .av-bio__copy:not([hidden]) {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--s3);
-    margin-left: auto;
   }
 
   & .av-bio__copy .av-btn {
