@@ -63,7 +63,7 @@ Known limits of Canvas Tools 1.0.0-beta3:
 - Only theme components (SDCs) and code components can be placed. Block
   components, such as a views block, can't: place those in the editor.
 - `canvas_get_page_tree` lists the components of a page but not their prop
-  values, so read the text of a page by viewing it.
+  values: `canvas_export_page` (below) returns them.
 - `canvas_add_components` adds all of the given components or none.
 - A token without the Canvas scopes still sees the Canvas tools in
   `tools/list`, because the bridge lists a tool by the permission the tool
@@ -71,6 +71,28 @@ Known limits of Canvas Tools 1.0.0-beta3:
 
 Canvas Tools builds on Canvas internals, so update `drupal/canvas` and
 `drupal/canvas_tools` together.
+
+### Exporting a draft to a local copy
+
+`canvas_export_page`, one of this module's own tools, returns the current
+draft of a Canvas page, as the editor shows it: the auto-save when there is
+one, otherwise the saved page. It gives the page's title, description, alias,
+status, page template and image, and for each component its uuid, component
+id and version, parent and slot, label and inputs, the prop values as Canvas
+stores them. Images and other entities are given by id. It needs the
+`mcp:canvas_read` scope and changes nothing.
+
+To preview a live draft in a branch, save the tool's result as JSON and
+import it on a local copy:
+
+```
+drush av_mcp:canvas-import page.json
+```
+
+This creates a new, unpublished Canvas page with the same components. An
+alias that is already in use is left out, and so are images and other
+entities that don't exist on the copy; the command lists them. It refuses to
+run on Upsun.
 
 ## Authentication
 
@@ -96,17 +118,22 @@ An umbrella grants all of its children, so `mcp:drafts` is its own umbrella
 rather than a child of `mcp`: a token granted only `mcp` can't write. The
 consent screen lists each requested umbrella on its own line.
 
-The Canvas tools need three more scopes, which mcp_server_oauth advertises
-from the tools' configuration:
+The Canvas tools need four more scopes. mcp_server_oauth advertises the
+first three from the tools' configuration, and this module advertises
+`mcp:canvas_read` with `mcp` and `mcp:drafts`:
 
 - `mcp:canvas_create`: `create canvas_page`
 - `mcp:canvas_edit`: `edit canvas_page`
 - `mcp:canvas_alias`: `create url aliases`, to set a page's URL
+- `mcp:canvas_read`: `export canvas_page drafts`, this module's permission
+  for `canvas_export_page`
 
 They are scopes of their own, not children of an umbrella: an umbrella would
 put them under `mcp`, where every read-only token would gain them, and the
 bridge checks a tool's scopes by name, so a token holding only an umbrella
-would be refused. No scope grants `publish auto-saves`.
+would be refused. `mcp:canvas_read` grants a permission of its own rather
+than `edit canvas_page`, so a token that may only read drafts can't change
+them through Canvas's own API. No scope grants `publish auto-saves`.
 
 A token is limited to the permissions its scopes grant that the user who
 authorized it also has. Authors have `access mcp server` and

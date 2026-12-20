@@ -16,6 +16,7 @@ dependencies:
     - taxonomy.vocabulary.talk_event
     - taxonomy.vocabulary.talk_types
   module:
+    - av_mcp
     - block
     - block_content
     - canvas
@@ -122,6 +123,7 @@ permissions:
   - 'edit terms in resource_type'
   - 'edit terms in talk_event'
   - 'edit terms in talk_types'
+  - 'export canvas_page drafts'
   - 'grant simple_oauth codes'
   - 'publish auto-saves'
   - 'revert all revisions'

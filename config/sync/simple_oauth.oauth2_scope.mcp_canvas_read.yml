@@ -1,0 +1,19 @@
+uuid: b2910838-362e-4a2a-a660-8f8806c319fb
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_canvas_read
+name: 'mcp:canvas_read'
+description: 'Read the drafts of Canvas pages, with the content of their components.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Read the drafts of Canvas pages, with the content of their components.'
+  refresh_token:
+    status: true
+    description: 'Read the drafts of Canvas pages, with the content of their components.'
+umbrella: false
+parent: null
+granularity_id: permission
+granularity_configuration:
+  permission: 'export canvas_page drafts'
