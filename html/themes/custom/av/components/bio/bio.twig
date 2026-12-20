@@ -1,19 +1,46 @@
+{#
+  The default snippet is the third-person one when there is one, and the
+  short one of its person when there is one. Only it shows without JavaScript.
+#}
+{% set snippets = [
+  {person: 'third', length: 'short', text: short_third_person},
+  {person: 'third', length: 'long', text: long_third_person},
+  {person: 'first', length: 'short', text: short},
+  {person: 'first', length: 'long', text: long},
+]|filter(snippet => snippet.text) %}
+{% set has_third = short_third_person or long_third_person %}
+{% set has_long = long or long_third_person %}
 <section{{ attributes.addClass('av-ds', 'av-section', 'av-surface--' ~ surface, 'av-bio') }}>
   <div class="av-wrap">
     {% include '@av/partials/av-section-head.html.twig' %}
     <div class="av-card av-bio__card">
       <div class="av-bio__controls" hidden>
-        {% if long %}
-          <button type="button" class="av-bio__toggle" data-av-bio-show="short" aria-pressed="true">Short</button>
-          <button type="button" class="av-bio__toggle" data-av-bio-show="long" aria-pressed="false">Long</button>
+        {% if has_third %}
+          <div class="av-bio__switch" role="group" aria-label="Person">
+            <button type="button" data-av-bio-person="third" aria-pressed="false">Third person</button>
+            <button type="button" data-av-bio-person="first" aria-pressed="false">First person</button>
+          </div>
         {% endif %}
-        <button type="button" class="av-bio__toggle" data-av-bio-copy>Copy</button>
-        <span class="av-bio__status" role="status"></span>
+        {% if has_long %}
+          <div class="av-bio__switch" role="group" aria-label="Length">
+            <button type="button" data-av-bio-length="short" aria-pressed="false">Short</button>
+            <button type="button" data-av-bio-length="long" aria-pressed="false">Long</button>
+          </div>
+        {% endif %}
+        <div class="av-bio__copy">
+          <span class="av-bio__status" role="status"></span>
+          <button type="button" class="av-btn av-btn--secondary" data-av-bio-copy>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+            </svg>
+            Copy bio
+          </button>
+        </div>
       </div>
-      <div class="av-bio__text" data-av-bio="short">{{ short }}</div>
-      {% if long %}
-        <div class="av-bio__text" data-av-bio="long">{{ long }}</div>
-      {% endif %}
+      {% for snippet in snippets %}
+        <div class="av-bio__text" data-av-bio="{{ snippet.person }}-{{ snippet.length }}"{{ loop.first ? '' : ' hidden' }}>{{ snippet.text }}</div>
+      {% endfor %}
       {% if headshot.src %}
         <div class="av-bio__headshot">
           <img src="{{ file_url(headshot.src) }}" alt="{{ headshot.alt }}" width="72" height="72">
