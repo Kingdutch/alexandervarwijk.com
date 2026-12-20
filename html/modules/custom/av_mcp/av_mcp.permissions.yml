@@ -1,0 +1,3 @@
+export canvas_page drafts:
+  title: 'Export the drafts of Canvas pages'
+  description: 'Read the current draft of any Canvas page, with the props of its components, through the canvas_export_page MCP tool.'
