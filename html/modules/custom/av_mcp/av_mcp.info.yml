@@ -1,8 +1,11 @@
 name: AV MCP
-description: Exposes the site's posts and pages to AI assistants through MCP Server tools.
+description: Exposes the site's posts, pages and media to AI assistants through MCP Server tools.
 type: module
 core_version_requirement: ^11 || ^12
 dependencies:
+  - drupal:file
+  - drupal:image
+  - drupal:media
   - drupal:node
   - drupal:path_alias
   - mcp_server:mcp_server

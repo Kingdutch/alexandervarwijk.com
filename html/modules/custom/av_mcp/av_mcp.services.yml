@@ -7,3 +7,5 @@ services:
   Drupal\av_mcp\Routing\RouteSubscriber:
     tags:
       - { name: event_subscriber }
+  Drupal\av_mcp\RemoteImageFetcher:
+    autowire: true

@@ -28,6 +28,40 @@ publish:
 
 Neither tool publishes, deletes or changes who owns content.
 
+## Media tools
+
+- `media_list`: lists the media library newest first, optionally filtered
+  by name or media type, with each item's id, name, type, alt text, a
+  thumbnail URL and when it was added. It needs `view media`, which the
+  read-only `mcp` scope grants through its child scope `mcp:media_read`.
+- `media_upload`: with the `mcp:media` scope, adds one image media item,
+  owned by the token's user, from an https link, and returns it as
+  `media_list` does. It takes a name, alt text and an optional credit.
+  Image media have no field for a credit, so it is added to the name in
+  parentheses.
+
+To put an image on a Canvas component, pass the item's id as the value of
+the component's image prop in `canvas_update_component_props`, for example
+`{"headshot": 12}`.
+
+The site downloads the image itself, so `media_upload` only fetches from the
+hosts in `av_mcp.settings` (`media_upload.allowed_hosts`, by default
+`images.unsplash.com`), over https without a port or login. A host given as
+an IP address is refused, and so is a host name that resolves to any private,
+loopback, link-local or otherwise non-public address; the download then
+connects to the address that was checked. Redirects are followed, at most
+three, only to URLs that pass the same checks. The image must be a GIF, JPEG,
+PNG or WebP, by its Content-Type and by its content, and no larger than
+`media_upload.max_bytes` (10 MB). The media item is then validated, which
+checks the file against the image field's settings.
+
+No tool deletes, edits or replaces media.
+
+`mcp:media` is a scope of its own, not a child of an umbrella, so that a
+token gains the right to add media only when it was granted `mcp:media` by
+name. It grants `create image media` only. Referencing the new file also
+needs `access content`, which every token has from `mcp`.
+
 ## Canvas tools
 
 Canvas pages (the landing pages built with Drupal Canvas) are written through
@@ -81,13 +115,15 @@ MCP clients discover the authorization server through
 `/.well-known/oauth-protected-resource/mcp` and register themselves through
 dynamic client registration at `/oauth/register`.
 
-MCP clients request the `mcp` and `mcp:drafts` scopes, which this module
-advertises in the protected resource metadata. Both are umbrella scopes whose
-child scopes each grant one permission:
+MCP clients request the `mcp`, `mcp:drafts` and `mcp:media` scopes, which
+this module advertises in the protected resource metadata. `mcp` and
+`mcp:drafts` are umbrella scopes whose child scopes each grant one
+permission, and `mcp:media` grants `create image media` (see "Media tools"):
 
 - `mcp:access`: `access mcp server`
 - `mcp:content`: `access content`
 - `mcp:unpublished`: `view own unpublished content`
+- `mcp:media_read`: `view media`
 - `mcp:drafts:create-<type>`: `create <type> content`, for each type
 - `mcp:drafts:edit-<type>`: `edit own <type> content`, for each type
 - `mcp:drafts:format`: `use text format content_authoring`

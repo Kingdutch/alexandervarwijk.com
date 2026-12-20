@@ -1,0 +1,19 @@
+uuid: bf8deca1-609d-4ee5-8112-6db2dfe0bca8
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_media
+name: 'mcp:media'
+description: 'Add images to the media library from links you give. Never changes or deletes media.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Add images to the media library from links you give. Never changes or deletes media.'
+  refresh_token:
+    status: true
+    description: 'Add images to the media library from links you give. Never changes or deletes media.'
+umbrella: false
+parent: null
+granularity_id: permission
+granularity_configuration:
+  permission: 'create image media'

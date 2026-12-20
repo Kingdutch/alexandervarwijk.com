@@ -1,0 +1,19 @@
+uuid: fb806dd4-882a-44a8-9708-cd68c4cfdb5e
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_media_read
+name: 'mcp:media_read'
+description: 'View the media library.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'View the media library.'
+  refresh_token:
+    status: true
+    description: 'View the media library.'
+umbrella: false
+parent: mcp
+granularity_id: permission
+granularity_configuration:
+  permission: 'view media'

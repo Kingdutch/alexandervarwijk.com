@@ -1,0 +1,4 @@
+media_upload:
+  allowed_hosts:
+    - images.unsplash.com
+  max_bytes: 10485760
