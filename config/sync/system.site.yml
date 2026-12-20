@@ -8,7 +8,7 @@ slogan: 'The thoughts and musings of Alexander Varwijk - Full Stack developer.'
 page:
   403: /user/login
   404: /node/2
-  front: /node/1
+  front: /page/2
 weight_select_max: 100
 default_langcode: en
 mail_notification: ''
