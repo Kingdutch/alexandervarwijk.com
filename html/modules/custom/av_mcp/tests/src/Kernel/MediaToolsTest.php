@@ -132,6 +132,9 @@ final class MediaToolsTest extends McpKernelTestBase {
    * token, so a call to any other fails with "Tool not found".
    */
   public function testScopes(): void {
+    // registeredTools() creates every tool, and canvas_export_page needs
+    // Canvas's services, as on the site.
+    $this->enableModules(['canvas']);
     $this->setCurrentToken(['mcp', 'mcp:drafts']);
     $this->assertContains('media_list', $this->registeredTools());
     $this->assertNotContains('media_upload', $this->registeredTools());
