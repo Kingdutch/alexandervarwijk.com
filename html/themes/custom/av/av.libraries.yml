@@ -34,6 +34,11 @@ info-banner:
     component:
       styles/components/info-banner.css: {}
 
+image-credits:
+  css:
+    component:
+      styles/components/image-credits.css: {}
+
 # Fixes for core's Navigation bar, added to its library in av.info.yml.
 navigation:
   css:

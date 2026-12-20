@@ -2,6 +2,8 @@ uuid: cb840d6e-f226-4d95-8c33-634698e4dd2f
 langcode: en
 status: true
 dependencies:
+  config:
+    - core.entity_view_mode.media.embed
   module:
     - editor
     - media
@@ -61,6 +63,6 @@ filters:
     status: true
     weight: 100
     settings:
-      default_view_mode: default
+      default_view_mode: embed
       allowed_view_modes: {  }
       allowed_media_types: {  }

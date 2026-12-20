@@ -36,9 +36,11 @@ Neither tool publishes, deletes or changes who owns content.
   read-only `mcp` scope grants through its child scope `mcp:media_read`.
 - `media_upload`: with the `mcp:media` scope, adds one image media item,
   owned by the token's user, from an https link, and returns it as
-  `media_list` does. It takes a name, alt text and an optional credit.
-  Image media have no field for a credit, so it is added to the name in
-  parentheses.
+  `media_list` does. It takes a name, alt text, and optionally a credit
+  ("Photo by Jane Doe on Unsplash") and a `source_url`, the https link to
+  the page the image comes from. They fill the image's Credit and Source
+  fields, and the theme lists the credit, linked to the source, in the
+  "Image credits" line at the end of each post that shows the image.
 
 To put an image on a Canvas component, pass the item's id as the value of
 the component's image prop in `canvas_update_component_props`, for example
@@ -52,8 +54,10 @@ loopback, link-local or otherwise non-public address; the download then
 connects to the address that was checked. Redirects are followed, at most
 three, only to URLs that pass the same checks. The image must be a GIF, JPEG,
 PNG or WebP, by its Content-Type and by its content, and no larger than
-`media_upload.max_bytes` (10 MB). The media item is then validated, which
-checks the file against the image field's settings.
+`media_upload.max_bytes` (10 MB). An image larger than the image field's
+maximum resolution (2560×2560) is scaled down to fit, as the media form does
+with an upload: validating a media item doesn't. The media item is then
+validated, which checks the file against the image field's settings.
 
 No tool deletes, edits or replaces media.
 

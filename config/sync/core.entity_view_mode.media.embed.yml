@@ -1,0 +1,11 @@
+uuid: beaab919-8a25-405c-ba33-0f294af9b86d
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.embed
+label: Embedded
+description: 'Images in a post body: loaded lazily.'
+targetEntityType: media
+cache: true

@@ -1,0 +1,19 @@
+uuid: ffecccf2-f942-4fd5-bde7-45d7438a9b5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_credit
+    - media.type.image
+id: media.image.field_media_credit
+field_name: field_media_credit
+entity_type: media
+bundle: image
+label: Credit
+description: 'Who made the image, for example "Photo by Jane Doe on Unsplash". It is listed under "Image credits" at the end of the posts that show the image.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
