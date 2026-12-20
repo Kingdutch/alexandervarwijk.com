@@ -10,10 +10,7 @@
         {% for item in items %}
           <li>
             <a class="av-talk-card" href="{{ item.url }}">
-              <span class="av-talk-card__cover av-talk-card__cover--{{ item.cover }}" aria-hidden="true">
-                <span class="av-talk-card__cover-meta">{{ item.meta }}</span>
-                <span class="av-display av-talk-card__cover-title">{{ item.title }}</span>
-              </span>
+              {% include '@av/partials/talk-cover.html.twig' with { variant: item.cover, meta: item.meta, title: item.title } only %}
               <span class="av-talk-card__body">
                 <span>
                   {% if item.type %}<span class="av-tag">{{ item.type }}</span>{% endif %}

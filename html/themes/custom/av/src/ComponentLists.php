@@ -118,14 +118,42 @@ final class ComponentLists implements TrustedCallbackInterface {
       ])),
       'type' => $type,
       'recording' => $node->hasField('field_recording') && !$node->get('field_recording')->isEmpty(),
-      // The generated cover's colour: blue for presentations, orange for the
-      // keynote, navy for the rest (podcasts, panels, MC).
-      'cover' => match (strtolower($type)) {
-        'presentation', '' => 'presentation',
-        'keynote' => 'keynote',
-        default => 'other',
-      },
+      'cover' => self::coverVariant($type),
     ];
+  }
+
+  /**
+   * The generated cover of a talk card in the talks archive.
+   */
+  public static function talkCover(NodeInterface $node): array {
+    return [
+      'variant' => self::coverVariant(self::termLabel($node, 'field_talk_type')),
+      'meta' => self::eventAndType($node),
+    ];
+  }
+
+  /**
+   * A talk's event and type, as "Event · Type".
+   */
+  private static function eventAndType(NodeInterface $node): string {
+    return implode(' · ', array_filter([
+      self::termLabel($node, 'field_talk_event'),
+      self::termLabel($node, 'field_talk_type'),
+    ]));
+  }
+
+  /**
+   * The colour of a talk's generated cover, from its type's label.
+   *
+   * Blue for presentations, orange for the keynote, navy for the rest
+   * (podcasts, panels, MC).
+   */
+  private static function coverVariant(string $type): string {
+    return match (strtolower($type)) {
+      'presentation', '' => 'presentation',
+      'keynote' => 'keynote',
+      default => 'other',
+    };
   }
 
   /**
@@ -141,10 +169,7 @@ final class ComponentLists implements TrustedCallbackInterface {
       $by_year[$year][] = [
         'title' => $talk->label(),
         'url' => $talk->toUrl()->toString(),
-        'meta' => implode(' · ', array_filter([
-          self::termLabel($talk, 'field_talk_event'),
-          self::termLabel($talk, 'field_talk_type'),
-        ])),
+        'meta' => self::eventAndType($talk),
       ];
     }
 

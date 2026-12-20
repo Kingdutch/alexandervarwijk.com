@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\av\ComponentLists;
+use Drupal\av\TalksArchive;
 
 function av_preprocess_html(array &$variables) {
   // Get current path.
@@ -32,6 +33,11 @@ function av_preprocess_node(array &$variables) : void {
 
   if (_av_render_array_has_code($variables['content'])) {
     $variables['#attached']['library'][] = 'av/hljs';
+  }
+
+  $node = $variables['node'];
+  if ($node->bundle() === 'talk' && $variables['view_mode'] === 'teaser') {
+    $variables['cover'] = ComponentLists::talkCover($node);
   }
 }
 
@@ -102,4 +108,18 @@ function av_page_attachments_alter(array &$attachments): void {
       'crossorigin' => 'anonymous',
     ]];
   }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view__talks__page_1.
+ */
+function av_preprocess_views_view__talks__page_1(array &$variables): void {
+  TalksArchive::preprocessView($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view_unformatted__talks__page_1.
+ */
+function av_preprocess_views_view_unformatted__talks__page_1(array &$variables): void {
+  TalksArchive::preprocessRows($variables);
 }

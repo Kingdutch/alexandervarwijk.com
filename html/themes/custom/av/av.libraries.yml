@@ -12,6 +12,16 @@ card:
     component:
       styles/components/card.css: {}
 
+talk-cover:
+  css:
+    component:
+      styles/components/talk-cover.css: {}
+
+talks-archive:
+  css:
+    component:
+      styles/components/talks-archive.css: {}
+
 main-menu:
   dependencies:
     - core/drupal

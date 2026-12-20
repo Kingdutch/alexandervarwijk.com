@@ -6,7 +6,6 @@ dependencies:
     - core.entity_view_mode.node.rss
     - core.entity_view_mode.node.teaser
     - node.type.talk
-    - system.menu.main
     - taxonomy.vocabulary.talk_event
     - taxonomy.vocabulary.talk_types
   module:
@@ -215,6 +214,10 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      pager:
+        type: none
+        options:
+          offset: 0
       filters:
         status:
           id: status
@@ -326,13 +329,78 @@ display:
           hierarchy: false
           limit: true
           error_message: true
+        field_recording_target_id:
+          id: field_recording_target_id
+          table: node__field_recording
+          field: field_recording_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: numeric
+          operator: 'not empty'
+          value:
+            min: ''
+            max: ''
+            value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_recording_target_id_op
+            label: Recording
+            description: ''
+            use_operator: false
+            operator: field_recording_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: recording
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            min_placeholder: ''
+            max_placeholder: ''
+            placeholder: ''
+          is_grouped: true
+          group_info:
+            label: Recording
+            description: ''
+            identifier: recording
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items:
+              1:
+                title: 'With recording'
+                operator: 'not empty'
+                value:
+                  min: ''
+                  max: ''
+                  value: ''
       filter_groups:
         operator: AND
         groups:
           1: AND
       defaults:
+        pager: false
         filters: false
         filter_groups: false
+        header: false
+      header:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: 'Speaker info link'
+          plugin_id: text_custom
+          empty: true
+          content: '<a class="talks-organisers" href="/speaking">Speaker info for organisers</a>'
+          tokenize: false
       display_extenders: {  }
       path: talks
       menu:
@@ -347,7 +415,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - url.query_args
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
