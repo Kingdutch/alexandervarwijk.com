@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\av\ComponentLists;
+use Drupal\av\FontPreload;
 
 function av_preprocess_html(array &$variables) {
   // Get current path.
@@ -73,10 +74,11 @@ function _av_render_array_has_code(array $element): bool {
 /**
  * Implements hook_element_info_alter().
  *
- * Lets the design components list posts and talks, see ComponentLists.
+ * Lets the design components list posts and talks, see ComponentLists, and
+ * preloads their fonts, see FontPreload.
  */
 function av_element_info_alter(array &$info): void {
   if (isset($info['component'])) {
-    array_unshift($info['component']['#pre_render'], [ComponentLists::class, 'preRender']);
+    array_unshift($info['component']['#pre_render'], [ComponentLists::class, 'preRender'], [FontPreload::class, 'preRender']);
   }
 }
