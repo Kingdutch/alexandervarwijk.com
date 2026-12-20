@@ -1,0 +1,89 @@
+/* The talks archive at /talks: the organisers' link, filter chips and years. */
+div:has(> .talk-filters) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+
+  & > header {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.talks-organisers {
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+
+  &::after {
+    content: " →";
+  }
+}
+
+.talk-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s3);
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.talk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 2.75rem;
+  padding: 0 var(--s4);
+  border: 1.5px solid var(--color-line);
+  border-radius: 999px;
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &[aria-current] {
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+  }
+}
+
+.talk-chip__count {
+  font-size: var(--step-xs);
+  font-weight: 500;
+}
+
+.talks-year {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.talks-year__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  margin: 0;
+  font-size: var(--step-h1);
+
+  &::after {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-line);
+    content: "";
+  }
+}

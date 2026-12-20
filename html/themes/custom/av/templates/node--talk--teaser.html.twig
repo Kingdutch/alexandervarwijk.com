@@ -61,19 +61,23 @@
  */
 #}
 {{ attach_library('av/card') }}
+{{ attach_library('av/talk-cover') }}
 
 {% embed 'av:clickable-area' with {
   attributes: attributes.addClass("card", "talk--teaser"),
   element: 'article'
 } %}
   {% block body %}
+    {% include '@av/partials/talk-cover.html.twig' with { variant: cover.variant, meta: cover.meta, title: node.label() } only %}
     <div class="card-content">
       <div class="metadata">
         {{ content.created }}
         {{ content.field_talk_event }}
         {{ content.field_talk_type }}
+        {% if not node.field_recording.isEmpty() %}<div>{{ 'Recording'|t }}</div>{% endif %}
+        {% if not node.field_slides.isEmpty() %}<div>{{ 'Slides'|t }}</div>{% endif %}
       </div>
-      <h2><a data-expand-click-area href="{{ url }}" hreflang="{{ node.langcode.value }}">{{ node.label() }}</a></h2>
+      <h3><a data-expand-click-area href="{{ url }}" hreflang="{{ node.langcode.value }}">{{ node.label() }}</a></h3>
       {{ node.field_summary.isEmpty() ? content.body : content.field_summary }}
     </div>
   {% endblock %}

@@ -25,35 +25,6 @@
         text-decoration: underline;
         text-decoration-color: var(--color-link-underline);
       }
-  /* A generated cover in the style of his title slides, until talks have covers. */
-  .av-talks-highlight .av-talk-card__cover {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s2);
-    aspect-ratio: 16 / 9;
-    padding: var(--s5);
-    background: var(--blue);
-    color: #fff;
-  }
-  .av-talks-highlight .av-talk-card__cover.av-talk-card__cover--keynote {
-      background: var(--orange);
-      color: var(--navy);
-    }
-  .av-talks-highlight .av-talk-card__cover.av-talk-card__cover--other {
-      background: var(--navy);
-    }
-  .av-talks-highlight .av-talk-card__cover-meta {
-    font: 700 .6875rem / 1.2 var(--font-body);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
-  .av-talks-highlight .av-talk-card__cover-title {
-    color: inherit;
-    font-size: 1.9rem;
-    font-stretch: 62%;
-    line-height: .95;
-    text-transform: uppercase;
-  }
   .av-talks-highlight .av-talk-card__body {
     display: grid;
     grid-gap: var(--s2);

@@ -58,3 +58,4 @@ slots:
 libraryOverrides:
   dependencies:
   - av/design
+  - av/talk-cover

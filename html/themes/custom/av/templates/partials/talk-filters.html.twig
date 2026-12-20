@@ -1,0 +1,30 @@
+{#
+  The talks archive's filters as links (Drupal\av\TalksArchive): one chip per
+  talk type with its count, a "With recording" toggle, and the event when the
+  URL filters by one.
+#}
+<nav class="talk-filters" aria-label="{{ 'Filter talks'|t }}">
+  <ul class="talk-filters__types">
+    {% for type in types %}
+      <li>
+        <a class="talk-chip" href="{{ type.url }}"{% if type.current %} aria-current="page"{% endif %}>
+          {{ type.label }} <span class="talk-chip__count">{{ type.count }}<span class="visually-hidden"> {{ type.count == 1 ? 'talk'|t : 'talks'|t }}</span></span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  <ul class="talk-filters__toggles">
+    {% if event %}
+      <li>
+        <a class="talk-chip" href="{{ event.url }}" aria-current="true">
+          <span class="visually-hidden">{{ 'Event:'|t }}</span> {{ event.label }} <span aria-hidden="true">×</span><span class="visually-hidden">{{ '(show all events)'|t }}</span>
+        </a>
+      </li>
+    {% endif %}
+    <li>
+      <a class="talk-chip" href="{{ recording.url }}"{% if recording.current %} aria-current="true"{% endif %}>
+        {% if recording.current %}<span aria-hidden="true">✓</span> {% endif %}{{ 'With recording'|t }}
+      </a>
+    </li>
+  </ul>
+</nav>

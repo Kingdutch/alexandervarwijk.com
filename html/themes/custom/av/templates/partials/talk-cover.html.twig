@@ -1,0 +1,9 @@
+{#
+  A talk's generated cover in the style of his title slides (talk-cover
+  library): variant (presentation, keynote or other), meta and title. It's
+  decorative: the card says the same in text.
+#}
+<span class="av-talk-card__cover av-talk-card__cover--{{ variant }}" aria-hidden="true">
+  <span class="av-talk-card__cover-meta">{{ meta }}</span>
+  <span class="av-talk-card__cover-title">{{ title }}</span>
+</span>

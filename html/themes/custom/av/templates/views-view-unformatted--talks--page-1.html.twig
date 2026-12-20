@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * The talks archive: talk cards grouped by year, newest first.
+ *
+ * Available variables:
+ * - years: the rows, keyed by year (Drupal\av\TalksArchive::preprocessRows()).
+ */
+#}
+{% for year, rows in years %}
+  <section class="talks-year">
+    <h2 class="talks-year__heading">{{ year }}</h2>
+    <div class="talks-year__cards">
+      {% for row in rows %}
+        {{- row.content -}}
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}

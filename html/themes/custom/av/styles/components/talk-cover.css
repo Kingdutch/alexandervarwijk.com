@@ -1,0 +1,39 @@
+/*
+ * A talk's generated cover in the style of his title slides, until talks have
+ * covers: on the talk cards in /talks and in the av:talks-highlight component.
+ * Blue for presentations, orange for the keynote, navy for the rest.
+ */
+.av-talk-card__cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  aspect-ratio: 16 / 9;
+  padding: var(--s5);
+  background: var(--blue);
+  color: #fff;
+}
+.av-talk-card__cover.av-talk-card__cover--keynote {
+    background: var(--orange);
+    color: var(--navy);
+  }
+.av-talk-card__cover.av-talk-card__cover--other {
+    background: var(--navy);
+  }
+
+.av-talk-card__cover-meta {
+  font: 700 .6875rem / 1.2 var(--font-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.av-talk-card__cover-title {
+  overflow: hidden;
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: var(--head-weight);
+  font-stretch: 62%;
+  letter-spacing: var(--head-track);
+  line-height: .95;
+  color: inherit;
+  text-transform: uppercase;
+}

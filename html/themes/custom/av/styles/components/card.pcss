@@ -1,5 +1,6 @@
 /* Listings of cards (posts, talks) use the full page width, in a grid. */
-.views-element-container > div:has(> .card) {
+.views-element-container > div:has(> .card),
+.talks-year__cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
   gap: var(--s5);
@@ -57,7 +58,8 @@
     color: var(--color-muted);
   }
 
-  h2 {
+  h2,
+  h3 {
     margin: 0;
     font-size: 1.375rem;
     line-height: 1.2;
