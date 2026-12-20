@@ -48,6 +48,12 @@
     }
   }
 
+  /* Without a cover, the title is at the top: keep the button clear of it. */
+  & .av-featured-recording__title ~ .av-featured-recording__play {
+    inset: auto auto var(--s5) var(--s5);
+    transform: none;
+  }
+
   & .av-featured-recording__link:hover .av-featured-recording__play {
     outline: 3px solid var(--orange);
   }
