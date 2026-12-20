@@ -39,11 +39,20 @@ final class ResourceMetadataSubscriber implements EventSubscriberInterface {
   }
 
   /**
+   * The scope of media_upload, which clients request with SCOPES.
+   *
+   * A scope of its own, not a child of an umbrella, so that a token gains
+   * the right to add media only when it was granted this scope by name.
+   */
+  public const MEDIA_SCOPE = 'mcp:media';
+
+  /**
    * Adds the MCP scopes to the supported scopes.
    */
   public function onBuild(ResourceMetadataEvent $event): void {
     $scopes = $event->metadata['scopes_supported'] ?? [];
-    $event->addMetadataField('scopes_supported', array_values(array_unique([...$scopes, ...self::SCOPES])));
+    $scopes = [...$scopes, ...self::SCOPES, self::MEDIA_SCOPE];
+    $event->addMetadataField('scopes_supported', array_values(array_unique($scopes)));
   }
 
 }
