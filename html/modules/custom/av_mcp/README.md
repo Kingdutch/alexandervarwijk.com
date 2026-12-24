@@ -22,7 +22,9 @@ publish:
   by the token's user, with a revision log message saying it came through
   MCP. A post may be saved without its required hero image, which the author
   adds before publishing; every other required field is still required.
-  Taxonomy fields take the name of an existing term.
+  Taxonomy fields take the name of an existing term. A talk takes an optional
+  `date` (`YYYY-MM-DD`, in the site's timezone), which sets its "Authored on"
+  and so the date in its URL.
 - `update_draft`: changes the given fields of a draft that is unpublished and
   owned by the token's user, as a new revision. Anything else is refused.
 
