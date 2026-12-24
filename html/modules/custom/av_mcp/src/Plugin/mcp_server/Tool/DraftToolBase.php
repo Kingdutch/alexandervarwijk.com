@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\av_mcp\Plugin\mcp_server\Tool;
 
 use Drupal\av_mcp\ContentSerializer;
+use Drupal\Component\Datetime\DateTimePlus;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Access\AccessResultInterface;
@@ -70,6 +71,10 @@ abstract class DraftToolBase extends ContentToolBase {
     'presenter_notes' => [
       'type' => 'string',
       'description' => 'Notes for the presenter. Talks only.',
+    ],
+    'date' => [
+      'type' => 'string',
+      'description' => 'The date the talk was or will be given, as YYYY-MM-DD in the site\'s timezone (Europe/Amsterdam). It sets "Authored on" and the date in the URL. Without it, a new talk is dated today. Talks only.',
     ],
   ];
 
@@ -150,6 +155,12 @@ abstract class DraftToolBase extends ContentToolBase {
         $this->field($node, $field_name, $input)->setValue($this->termId($vocabulary, $arguments[$input], $input));
       }
     }
+    if (isset($arguments['date'])) {
+      if ($node->bundle() !== 'talk') {
+        throw new ToolCallException(sprintf('A %s has no "date".', $node->bundle()));
+      }
+      $node->setCreatedTime($this->timestamp($arguments['date']));
+    }
   }
 
   /**
@@ -184,6 +195,18 @@ abstract class DraftToolBase extends ContentToolBase {
       throw new ToolCallException(sprintf('A %s has no "%s".', $node->bundle(), $input));
     }
     return $node->get($field_name);
+  }
+
+  /**
+   * Turns a date into a timestamp at noon in the site's timezone.
+   */
+  private function timestamp(string $date): int {
+    try {
+      return DateTimePlus::createFromFormat('Y-m-d H:i', "$date 12:00")->getTimestamp();
+    }
+    catch (\InvalidArgumentException | \UnexpectedValueException) {
+      throw new ToolCallException(sprintf('"%s" is not a valid date. Give "date" as YYYY-MM-DD, such as 2026-09-30.', $date));
+    }
   }
 
   /**

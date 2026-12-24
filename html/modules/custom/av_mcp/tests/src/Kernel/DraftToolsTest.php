@@ -5,15 +5,19 @@ declare(strict_types=1);
 namespace Drupal\Tests\av_mcp\Kernel;
 
 use Drupal\av_mcp\EventSubscriber\ResourceMetadataSubscriber;
+use Drupal\Core\Config\FileStorage;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\filter\Entity\FilterFormat;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
+use Drupal\pathauto\Entity\PathautoPattern;
+use Drupal\simple_oauth\Entity\Oauth2Scope;
 use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use Drupal\user\UserInterface;
 use Mcp\Server\Exception\ToolCallException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -196,6 +200,91 @@ final class DraftToolsTest extends McpKernelTestBase {
   }
 
   /**
+   * A talk's date sets its Authored on and the date in its alias.
+   */
+  public function testTalkDate(): void {
+    $this->setUpTalks();
+
+    $result = $this->executeTool('create_draft', [
+      'type' => 'talk',
+      'title' => 'My talk',
+      'date' => '2026-09-30',
+    ]);
+    $this->assertSame('2026-09-30T12:00:00+02:00', $result['created']);
+    $this->assertStringEndsWith('/talks/2026-09-30-my-talk', $result['url']);
+
+    // Without a date, an update keeps the one the talk has.
+    $result = $this->executeTool('update_draft', ['id' => $result['id'], 'title' => 'Our talk']);
+    $this->assertSame('2026-09-30T12:00:00+02:00', $result['created']);
+    $this->assertStringEndsWith('/talks/2026-09-30-our-talk', $result['url']);
+
+    $result = $this->executeTool('update_draft', ['id' => $result['id'], 'date' => '2025-01-01']);
+    $this->assertSame('2025-01-01T12:00:00+01:00', $result['created']);
+    $this->assertStringEndsWith('/talks/2025-01-01-our-talk', $result['url']);
+    $this->assertSame('unpublished', $result['status']);
+    $this->assertFalse(Node::load($result['id'])->isPublished());
+  }
+
+  /**
+   * Without a date, a new talk is dated when it is drafted.
+   */
+  public function testTalkWithoutDate(): void {
+    $this->setUpTalks();
+
+    $result = $this->executeTool('create_draft', ['type' => 'talk', 'title' => 'My talk']);
+
+    $created = (int) Node::load($result['id'])->getCreatedTime();
+    $this->assertGreaterThanOrEqual(\Drupal::time()->getRequestTime(), $created);
+    $this->assertLessThanOrEqual(time(), $created);
+    $this->assertStringEndsWith('/talks/' . date('Y-m-d', $created) . '-my-talk', $result['url']);
+  }
+
+  /**
+   * An invalid date is refused, and nothing is saved.
+   */
+  #[DataProvider('invalidDates')]
+  public function testInvalidTalkDate(string $date): void {
+    $this->setUpTalks();
+
+    try {
+      $this->executeTool('create_draft', ['type' => 'talk', 'title' => 'My talk', 'date' => $date]);
+      $this->fail('create_draft accepted the date.');
+    }
+    catch (ToolCallException $e) {
+      $this->assertSame(sprintf('"%s" is not a valid date. Give "date" as YYYY-MM-DD, such as 2026-09-30.', $date), $e->getMessage());
+    }
+    $this->assertSame([], Node::loadMultiple());
+  }
+
+  /**
+   * Dates that don't exist or aren't given as YYYY-MM-DD.
+   *
+   * @return array<string, array{string}>
+   *   The dates.
+   */
+  public static function invalidDates(): array {
+    return [
+      'empty' => [''],
+      'words' => ['next week'],
+      'no such day' => ['2026-02-30'],
+      'other order' => ['30-09-2026'],
+      'with a time' => ['2026-09-30T23:30:00+02:00'],
+    ];
+  }
+
+  /**
+   * Only a talk takes a date.
+   */
+  public function testDateOnlyForTalks(): void {
+    $draft = $this->createPost($this->author, NodeInterface::NOT_PUBLISHED, 'A post');
+    $this->setCurrentToken(ResourceMetadataSubscriber::SCOPES);
+
+    $this->expectException(ToolCallException::class);
+    $this->expectExceptionMessage('A post has no "date".');
+    $this->executeTool('update_draft', ['id' => (int) $draft->id(), 'date' => '2026-09-30']);
+  }
+
+  /**
    * Without the mcp:drafts scope the tools aren't available.
    */
   public function testNeedsDraftsScope(): void {
@@ -208,6 +297,26 @@ final class DraftToolsTest extends McpKernelTestBase {
     $account = $this->setCurrentToken(ResourceMetadataSubscriber::SCOPES);
     $this->assertTrue($manager->createInstance('create_draft')->checkAccess($account)->isAllowed());
     $this->assertTrue($manager->createInstance('update_draft')->checkAccess($account)->isAllowed());
+  }
+
+  /**
+   * Adds talks with their scopes, aliases and timezone as in config/sync.
+   */
+  private function setUpTalks(): void {
+    $this->enableModules(['path', 'token', 'token_or', 'pathauto']);
+    $this->installConfig(['system', 'pathauto']);
+    $this->createContentType(['type' => 'talk']);
+    $sync = new FileStorage(dirname($this->root) . '/config/sync');
+    $this->config('system.date')->setData($sync->read('system.date'))->save();
+    PathautoPattern::create($sync->read('pathauto.pattern.conference_talk'))->save();
+    foreach (['create_talk', 'edit_talk'] as $scope) {
+      Oauth2Scope::create($sync->read("simple_oauth.oauth2_scope.mcp_drafts_$scope"))->save();
+    }
+    $this->grantPermissions(Role::load(RoleInterface::AUTHENTICATED_ID), [
+      'create talk content',
+      'edit own talk content',
+    ]);
+    $this->setCurrentToken(ResourceMetadataSubscriber::SCOPES);
   }
 
   /**
