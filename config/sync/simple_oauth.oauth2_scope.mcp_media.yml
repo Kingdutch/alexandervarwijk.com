@@ -4,16 +4,15 @@ status: true
 dependencies: {  }
 id: mcp_media
 name: 'mcp:media'
-description: 'Add images to the media library from links you give. Never changes or deletes media.'
+description: 'Add images, YouTube videos and PDF slides to the media library. Never changes or deletes media.'
 grant_types:
   authorization_code:
     status: true
-    description: 'Add images to the media library from links you give. Never changes or deletes media.'
+    description: 'Add images, YouTube videos and PDF slides to the media library. Never changes or deletes media.'
   refresh_token:
     status: true
-    description: 'Add images to the media library from links you give. Never changes or deletes media.'
-umbrella: false
+    description: 'Add images, YouTube videos and PDF slides to the media library. Never changes or deletes media.'
+umbrella: true
 parent: null
-granularity_id: permission
-granularity_configuration:
-  permission: 'create image media'
+granularity_id: null
+granularity_configuration: null

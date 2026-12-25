@@ -11,6 +11,7 @@ use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -68,6 +69,14 @@ abstract class DraftToolBase extends ContentToolBase {
       'type' => 'string',
       'description' => 'The name of an existing talk type. Talks only, required for them.',
     ],
+    'recording' => [
+      'type' => 'integer',
+      'description' => 'The id of the media item with the talk\'s recording, a YouTube video, from media_add_youtube or media_list. Talks only.',
+    ],
+    'slides' => [
+      'type' => 'integer',
+      'description' => 'The id of the media item with the talk\'s slides, a PDF, from media_upload_slides or media_list. Talks only.',
+    ],
     'presenter_notes' => [
       'type' => 'string',
       'description' => 'Notes for the presenter. Talks only.',
@@ -96,6 +105,14 @@ abstract class DraftToolBase extends ContentToolBase {
     'resource_type' => ['field_resource_type', 'resource_type'],
     'event' => ['field_talk_event', 'talk_event'],
     'talk_type' => ['field_talk_type', 'talk_types'],
+  ];
+
+  /**
+   * The field and media type each media input sets.
+   */
+  private const MEDIA_FIELDS = [
+    'recording' => ['field_recording', 'youtube_video'],
+    'slides' => ['field_slides', 'slides_pdf'],
   ];
 
   /**
@@ -148,6 +165,11 @@ abstract class DraftToolBase extends ContentToolBase {
     foreach (self::FIELDS as $input => $field_name) {
       if (isset($arguments[$input])) {
         $this->field($node, $field_name, $input)->setValue($arguments[$input]);
+      }
+    }
+    foreach (self::MEDIA_FIELDS as $input => [$field_name, $bundle]) {
+      if (isset($arguments[$input])) {
+        $this->field($node, $field_name, $input)->setValue($this->mediaId($bundle, $arguments[$input], $input));
       }
     }
     foreach (self::TERM_FIELDS as $input => [$field_name, $vocabulary]) {
@@ -224,6 +246,20 @@ abstract class DraftToolBase extends ContentToolBase {
     );
     sort($names);
     throw new ToolCallException(sprintf('No %s named "%s". Use one of: %s.', $input, $name, implode(', ', $names) ?: 'none exist yet'));
+  }
+
+  /**
+   * Checks that a media item exists and has the type an input takes.
+   */
+  private function mediaId(string $bundle, int|string $id, string $input): int {
+    $media = $this->entityTypeManager->getStorage('media')->load($id);
+    if (!$media instanceof MediaInterface || !$media->access('view', $this->currentUser)) {
+      throw new ToolCallException(sprintf('No media item found for "%s" with id "%s".', $input, $id));
+    }
+    if ($media->bundle() !== $bundle) {
+      throw new ToolCallException(sprintf('"%s" takes a media item of type "%s", and media item %s is of type "%s".', $input, $bundle, $id, $media->bundle()));
+    }
+    return (int) $media->id();
   }
 
 }

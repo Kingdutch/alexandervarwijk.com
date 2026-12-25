@@ -1,0 +1,19 @@
+uuid: 947fea5b-1aab-4bd8-9f99-38883b25607d
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_media_create_slides_pdf
+name: 'mcp:media:create-slides-pdf'
+description: 'Add PDF slides to the media library.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Add PDF slides to the media library.'
+  refresh_token:
+    status: true
+    description: 'Add PDF slides to the media library.'
+umbrella: false
+parent: mcp_media
+granularity_id: permission
+granularity_configuration:
+  permission: 'create slides_pdf media'
