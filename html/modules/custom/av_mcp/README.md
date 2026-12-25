@@ -68,6 +68,18 @@ token gains the right to add media only when it was granted `mcp:media` by
 name. It grants `create image media` only. Referencing the new file also
 needs `access content`, which every token has from `mcp`.
 
+## Uploaded images
+
+Every image that is uploaded, through the media form, the media library or
+`media_upload`, is turned upright and loses its location and other metadata
+(EXIF, XMP, IPTC, comments, embedded previews) before it's stored. The colour
+profile stays. `CleaningFileValidator` does this around core's file validation,
+which every upload goes through and which may resize the image. The pixels are
+only written anew when a JPEG, PNG or WebP must be turned, or is scaled down; an
+image that can't be read is stored as it is, and logged. The media library's
+upload form also gets the image field's maximum resolution, which core only
+applies in the field's own widget.
+
 ## Canvas tools
 
 Canvas pages (the landing pages built with Drupal Canvas) are written through
