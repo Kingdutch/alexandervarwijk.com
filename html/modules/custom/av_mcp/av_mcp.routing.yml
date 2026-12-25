@@ -1,0 +1,10 @@
+av_mcp.slides_upload:
+  path: '/mcp/slides/{token}'
+  defaults:
+    _controller: '\Drupal\av_mcp\Controller\SlidesUploadController::upload'
+  requirements:
+    # The token, a single-use secret from media_upload_slides, is the
+    # authorization. The controller checks it.
+    _access: 'TRUE'
+    token: '[A-Za-z0-9_-]{43}'
+  methods: [PUT]

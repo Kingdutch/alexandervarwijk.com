@@ -28,6 +28,11 @@ publish:
 - `update_draft`: changes the given fields of a draft that is unpublished and
   owned by the token's user, as a new revision. Anything else is refused.
 
+A talk's `recording` and `slides` take the id of a media item: a YouTube
+video from `media_add_youtube` and a PDF from `media_upload_slides`, or one
+that `media_list` finds. Another type of media, or either input on other
+content, is refused.
+
 Neither tool publishes, deletes or changes who owns content.
 
 ## Media tools
@@ -43,6 +48,14 @@ Neither tool publishes, deletes or changes who owns content.
   the page the image comes from. They fill the image's Credit and Source
   fields, and the theme lists the credit, linked to the source, in the
   "Image credits" line at the end of each post that shows the image.
+
+- `media_add_youtube`: with the `mcp:media` scope, adds one YouTube video from
+  its link, named after the video unless it's given a name, and returns it as
+  `media_list` does. It takes https links to a single video on `youtube.com`
+  or `youtu.be`, and stores the plain watch link. YouTube is asked for the
+  video, which must be public or unlisted and allow embedding.
+- `media_upload_slides`: with the `mcp:media` scope, returns the address to
+  send the PDF of a talk's slides to (see "Uploading slides").
 
 To put an image on a Canvas component, pass the item's id as the value of
 the component's image prop in `canvas_update_component_props`, for example
@@ -63,10 +76,36 @@ validated, which checks the file against the image field's settings.
 
 No tool deletes, edits or replaces media.
 
-`mcp:media` is a scope of its own, not a child of an umbrella, so that a
-token gains the right to add media only when it was granted `mcp:media` by
-name. It grants `create image media` only. Referencing the new file also
-needs `access content`, which every token has from `mcp`.
+`mcp:media` is an umbrella of its own, not a child of `mcp`, so that a token
+gains the right to add media only when it was granted `mcp:media` by name.
+Its child scopes grant `create image media`, `create youtube_video media` and
+`create slides_pdf media`. Referencing the new file also needs
+`access content`, which every token has from `mcp`.
+
+### Uploading slides
+
+A PDF is too large for a tool argument, so `media_upload_slides` takes only a
+name, and returns an `upload_url` and the command that sends a file there:
+
+```
+curl -sS -T slides.pdf 'https://alexandervarwijk.com/mcp/slides/<secret>'
+```
+
+The answer is JSON: the new media item's `id`, `name` and `bundle`, or an
+`error`. **The PDF is a public file as soon as it is uploaded**, even while
+the talk that uses it is a draft.
+
+- The address needs no OAuth token, because its random secret stands in for
+  the one that asked for it. It works for ten minutes and for one request,
+  whether or not the file is accepted. The site stores only a hash of the
+  secret, and cron removes it when the address was never used.
+- The media item belongs to the token's user, who must still be active and
+  allowed to add slides when the file arrives.
+- The file must be a PDF by its content, and no larger than the slides field
+  allows (50 MB). Reading stops at that limit. It is kept in a temporary file
+  until it has passed, and a refused file leaves nothing behind.
+- The file is the body of a `PUT` request, so PHP's `upload_max_filesize` and
+  `post_max_size` don't apply.
 
 ## Canvas tools
 
@@ -146,7 +185,7 @@ dynamic client registration at `/oauth/register`.
 MCP clients request the `mcp`, `mcp:drafts` and `mcp:media` scopes, which
 this module advertises in the protected resource metadata. `mcp` and
 `mcp:drafts` are umbrella scopes whose child scopes each grant one
-permission, and `mcp:media` grants `create image media` (see "Media tools"):
+permission, and so is `mcp:media` (see "Media tools"):
 
 - `mcp:access`: `access mcp server`
 - `mcp:content`: `access content`
@@ -155,6 +194,8 @@ permission, and `mcp:media` grants `create image media` (see "Media tools"):
 - `mcp:drafts:create-<type>`: `create <type> content`, for each type
 - `mcp:drafts:edit-<type>`: `edit own <type> content`, for each type
 - `mcp:drafts:format`: `use text format content_authoring`
+- `mcp:media:create-<type>`: `create <type> media`, for images, YouTube videos
+  and PDF slides
 
 An umbrella grants all of its children, so `mcp:drafts` is its own umbrella
 rather than a child of `mcp`: a token granted only `mcp` can't write. The
@@ -180,8 +221,8 @@ them through Canvas's own API. No scope grants `publish auto-saves`.
 A token is limited to the permissions its scopes grant that the user who
 authorized it also has. Authors have `access mcp server` and
 `grant simple_oauth codes`, so they can authorize clients, but an AI assistant
-can't do more than read content, write unpublished drafts and change Canvas
-drafts even though authors can edit, publish and delete content. This also
+can't do more than read content, write unpublished drafts, add media and
+change Canvas drafts even though authors can edit, publish and delete content. This also
 holds for an administrator role (`is_admin`), because no scope grants a role.
 
 User 1 is limited the same way only while core's super user policy is off.

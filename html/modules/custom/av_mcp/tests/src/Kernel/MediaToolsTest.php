@@ -77,7 +77,7 @@ final class MediaToolsTest extends McpKernelTestBase {
       FieldStorageConfig::create($sync->read("field.storage.media.$field_name"))->save();
       FieldConfig::create($sync->read("field.field.media.image.$field_name"))->save();
     }
-    foreach (['mcp_media', 'mcp_media_read'] as $id) {
+    foreach (['mcp_media', 'mcp_media_create_image', 'mcp_media_read'] as $id) {
       Oauth2Scope::create($sync->read("simple_oauth.oauth2_scope.$id"))->save();
     }
 
@@ -143,9 +143,7 @@ final class MediaToolsTest extends McpKernelTestBase {
     $this->assertContains('media_upload', $this->registeredTools());
 
     // mcp:media stands alone, so no umbrella a token already holds grants it.
-    $scope = Oauth2Scope::load('mcp_media');
-    $this->assertNull($scope->getParent());
-    $this->assertFalse($scope->isUmbrella());
+    $this->assertNull(Oauth2Scope::load('mcp_media')->getParent());
   }
 
   /**

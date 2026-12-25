@@ -1,0 +1,19 @@
+uuid: 7ba425d0-b04b-494c-8300-633c5b6fcdb3
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_media_create_youtube_video
+name: 'mcp:media:create-youtube-video'
+description: 'Add YouTube videos to the media library.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Add YouTube videos to the media library.'
+  refresh_token:
+    status: true
+    description: 'Add YouTube videos to the media library.'
+umbrella: false
+parent: mcp_media
+granularity_id: permission
+granularity_configuration:
+  permission: 'create youtube_video media'

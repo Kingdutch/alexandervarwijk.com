@@ -39,10 +39,10 @@ final class ResourceMetadataSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * The scope of media_upload, which clients request with SCOPES.
+   * The scope of the tools that add media, which clients request with SCOPES.
    *
-   * A scope of its own, not a child of an umbrella, so that a token gains
-   * the right to add media only when it was granted this scope by name.
+   * An umbrella of its own, not a child of "mcp", so that a token gains the
+   * right to add media only when it was granted this scope by name.
    */
   public const MEDIA_SCOPE = 'mcp:media';
 
