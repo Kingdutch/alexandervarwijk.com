@@ -107,6 +107,18 @@ the talk that uses it is a draft.
 - The file is the body of a `PUT` request, so PHP's `upload_max_filesize` and
   `post_max_size` don't apply.
 
+## Uploaded images
+
+Every image that is uploaded, through the media form, the media library or
+`media_upload`, is turned upright and loses its location and other metadata
+(EXIF, XMP, IPTC, comments, embedded previews) before it's stored. The colour
+profile stays. `CleaningFileValidator` does this around core's file validation,
+which every upload goes through and which may resize the image. The pixels are
+only written anew when a JPEG, PNG or WebP must be turned, or is scaled down; an
+image that can't be read is stored as it is, and logged. The media library's
+upload form also gets the image field's maximum resolution, which core only
+applies in the field's own widget.
+
 ## Canvas tools
 
 Canvas pages (the landing pages built with Drupal Canvas) are written through

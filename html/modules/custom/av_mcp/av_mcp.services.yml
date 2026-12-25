@@ -11,3 +11,8 @@ services:
       - { name: event_subscriber }
   Drupal\av_mcp\RemoteImageFetcher:
     autowire: true
+  Drupal\av_mcp\Image\ImageCleaner:
+    autowire: true
+  Drupal\av_mcp\Image\CleaningFileValidator:
+    decorates: file.validator
+    arguments: ['@.inner', '@Drupal\av_mcp\Image\ImageCleaner']

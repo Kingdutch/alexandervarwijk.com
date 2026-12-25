@@ -7,8 +7,11 @@
 
 declare(strict_types=1);
 
+use Drupal\av_mcp\Image\ImageCleaner;
+use Drupal\Core\File\FileExists;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\image\ImageDerivativeUtilities;
 
 /**
  * Moves body summaries into a Summary field and makes body plain long text.
@@ -153,4 +156,58 @@ function av_mcp_post_update_image_credits(): string {
     $filled[] = $id;
   }
   return $filled ? 'Credited media ' . implode(', ', $filled) . '.' : 'No media needed a credit.';
+}
+
+/**
+ * Turns the site's images upright and removes their metadata.
+ *
+ * Uploads are cleaned as they come in; this does the same for the originals
+ * in the public and private files, whether or not Drupal has a record of
+ * them. Image styles are left out: GD writes those without metadata.
+ */
+function av_mcp_post_update_clean_images(): string {
+  $cleaner = \Drupal::service(ImageCleaner::class);
+  $file_system = \Drupal::service('file_system');
+  $file_repository = \Drupal::service('file.repository');
+  $media_storage = \Drupal::entityTypeManager()->getStorage('media');
+
+  $cleaned = $turned = 0;
+  foreach (['public', 'private'] as $scheme) {
+    // The private scheme only exists when a path is set for it.
+    if (!\Drupal::service('stream_wrapper_manager')->isValidScheme($scheme) || !is_dir("$scheme://")) {
+      continue;
+    }
+    foreach (array_keys($file_system->scanDirectory("$scheme://", '/\.(jpe?g|png|gif|webp)$/i', ['nomask' => '/^styles$/'])) as $uri) {
+      // Skip images that are clean already, or can't be read, which is logged.
+      $image = $cleaner->clean($uri);
+      if (!$image) {
+        continue;
+      }
+      $cleaned++;
+      $file = $file_repository->loadByUri($uri);
+      // Saving the file entity updates its size.
+      $file?->save();
+      if ($image->orientation === 1) {
+        continue;
+      }
+
+      $turned++;
+      if (!$file) {
+        \Drupal::service(ImageDerivativeUtilities::class)->pathFlush($uri);
+        continue;
+      }
+      // Moving the file deletes its derivatives, and the new name gives it and
+      // them new URLs, so no cache can answer with the sideways ones.
+      $file = $file_repository->move($file, $uri, FileExists::Rename);
+      /** @var \Drupal\media\MediaInterface $media */
+      foreach ($media_storage->loadByProperties(['field_media_image.target_id' => $file->id()]) as $media) {
+        foreach (['field_media_image', 'thumbnail'] as $field) {
+          // Without a width, the field reads both dimensions from the file.
+          $media->get($field)->first()->set('width', NULL);
+        }
+        $media->save();
+      }
+    }
+  }
+  return sprintf('Cleaned %d images, %d of which were turned upright. Any that could not be cleaned are in the log.', $cleaned, $turned);
 }
