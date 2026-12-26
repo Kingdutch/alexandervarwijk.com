@@ -185,6 +185,18 @@ alias that is already in use is left out, and so are images and other
 entities that don't exist on the copy; the command lists them. It refuses to
 run on Upsun.
 
+### Preview links
+
+A preview link shows the current draft of a Canvas page to someone without an
+account (see the AV Preview module). With the `mcp:canvas_share` scope, three
+of this module's own tools manage them:
+
+- `canvas_create_preview_link`: makes a link to a page that works for 1, 7
+  (the default) or 30 days, with an optional label, and returns its URL and id.
+- `canvas_list_preview_links`: lists the links that work, also those made on
+  the site. Only a hash of a link's secret is stored, so the URL isn't in it.
+- `canvas_revoke_preview_link`: ends a link by its id.
+
 ## Authentication
 
 The `/mcp` endpoint accepts only OAuth 2.1 bearer tokens issued by Simple
@@ -213,15 +225,17 @@ An umbrella grants all of its children, so `mcp:drafts` is its own umbrella
 rather than a child of `mcp`: a token granted only `mcp` can't write. The
 consent screen lists each requested umbrella on its own line.
 
-The Canvas tools need four more scopes. mcp_server_oauth advertises the
+The Canvas tools need five more scopes. mcp_server_oauth advertises the
 first three from the tools' configuration, and this module advertises
-`mcp:canvas_read` with `mcp` and `mcp:drafts`:
+`mcp:canvas_read` and `mcp:canvas_share` with `mcp` and `mcp:drafts`:
 
 - `mcp:canvas_create`: `create canvas_page`
 - `mcp:canvas_edit`: `edit canvas_page`
 - `mcp:canvas_alias`: `create url aliases`, to set a page's URL
 - `mcp:canvas_read`: `export canvas_page drafts`, this module's permission
   for `canvas_export_page`
+- `mcp:canvas_share`: `share canvas_page previews`, AV Preview's permission
+  for the preview link tools
 
 They are scopes of their own, not children of an umbrella: an umbrella would
 put them under `mcp`, where every read-only token would gain them, and the
@@ -233,9 +247,10 @@ them through Canvas's own API. No scope grants `publish auto-saves`.
 A token is limited to the permissions its scopes grant that the user who
 authorized it also has. Authors have `access mcp server` and
 `grant simple_oauth codes`, so they can authorize clients, but an AI assistant
-can't do more than read content, write unpublished drafts, add media and
-change Canvas drafts even though authors can edit, publish and delete content. This also
-holds for an administrator role (`is_admin`), because no scope grants a role.
+can't do more than read content, write unpublished drafts, add media, change
+Canvas drafts and share them through preview links, even though authors can
+edit, publish and delete content. This also holds for an administrator role
+(`is_admin`), because no scope grants a role.
 
 User 1 is limited the same way only while core's super user policy is off.
 `sites/default/platformsh.services.yml` turns it off on Platform.sh, so there

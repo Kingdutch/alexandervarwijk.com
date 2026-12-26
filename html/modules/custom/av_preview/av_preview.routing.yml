@@ -1,0 +1,32 @@
+av_preview.page:
+  path: '/preview/{page}'
+  defaults:
+    _controller: '\Drupal\av_preview\Controller\PreviewController::view'
+    _title_callback: '\Drupal\Core\Entity\Controller\EntityController::title'
+  requirements:
+    # The secret in the path is the access check: without a link that works,
+    # there is no page to show.
+    _access: 'TRUE'
+  options:
+    # A cached copy would outlive the link.
+    no_cache: TRUE
+    parameters:
+      page:
+        type: av_preview_link
+
+av_preview.links:
+  path: '/admin/content/preview-links'
+  defaults:
+    _form: '\Drupal\av_preview\Form\PreviewLinksForm'
+    _title: 'Preview links'
+  requirements:
+    _permission: 'share canvas_page previews'
+
+av_preview.page_links:
+  path: '/admin/content/pages/{canvas_page}/preview-links'
+  defaults:
+    _form: '\Drupal\av_preview\Form\PreviewLinksForm'
+    _title: 'Preview links'
+  requirements:
+    _permission: 'share canvas_page previews'
+    canvas_page: '\d+'

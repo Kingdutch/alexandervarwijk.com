@@ -25,9 +25,10 @@ final class ResourceMetadataSubscriber implements EventSubscriberInterface {
    * umbrella, not a child of "mcp", so tokens granted only "mcp" stay
    * read-only and the consent screen lists writing as its own line.
    * "mcp:canvas_read" reads Canvas drafts through canvas_export_page: a
-   * scope of its own, as the bridged Canvas tools' scopes are.
+   * scope of its own, as the bridged Canvas tools' scopes are. So is
+   * "mcp:canvas_share", which makes, lists and revokes preview links.
    */
-  public const SCOPES = ['mcp', 'mcp:drafts', 'mcp:canvas_read'];
+  public const SCOPES = ['mcp', 'mcp:drafts', 'mcp:canvas_read', 'mcp:canvas_share'];
 
   /**
    * {@inheritdoc}

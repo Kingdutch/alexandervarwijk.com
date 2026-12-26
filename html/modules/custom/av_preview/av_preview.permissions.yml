@@ -1,0 +1,4 @@
+share canvas_page previews:
+  title: 'Share previews of Canvas pages'
+  description: 'Make, list and revoke secret links that show the current draft of any Canvas page to anyone who has the link.'
+  restrict access: true

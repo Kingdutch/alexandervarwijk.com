@@ -1,0 +1,5 @@
+av_preview.links:
+  title: 'Preview links'
+  route_name: av_preview.links
+  base_route: system.admin_content
+  weight: 10

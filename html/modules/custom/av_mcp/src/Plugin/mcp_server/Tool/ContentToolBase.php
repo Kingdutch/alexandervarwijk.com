@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\av_mcp\Plugin\mcp_server\Tool;
 
 use Drupal\av_mcp\ContentSerializer;
+use Drupal\canvas\Entity\Page;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -75,6 +76,17 @@ abstract class ContentToolBase extends ToolPluginBase {
       throw new ToolCallException(sprintf('No content found for "%s".', $label));
     }
     return $node;
+  }
+
+  /**
+   * Loads a Canvas page, whatever its status.
+   */
+  protected function loadCanvasPage(int|string|null $id): Page {
+    $page = $this->entityTypeManager->getStorage(Page::ENTITY_TYPE_ID)->load($id ?? 0);
+    if (!$page instanceof Page) {
+      throw new ToolCallException(sprintf('No Canvas page found for "%s".', $id ?? ''));
+    }
+    return $page;
   }
 
 }

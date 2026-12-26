@@ -1,0 +1,19 @@
+uuid: a2fe520e-3faf-4ee3-a34e-55e3770b5149
+langcode: en
+status: true
+dependencies: {  }
+id: mcp_canvas_share
+name: 'mcp:canvas_share'
+description: 'Make, list and revoke secret links that show the draft of a Canvas page to anyone who has the link.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Make, list and revoke secret links that show the draft of a Canvas page to anyone who has the link.'
+  refresh_token:
+    status: true
+    description: 'Make, list and revoke secret links that show the draft of a Canvas page to anyone who has the link.'
+umbrella: false
+parent: null
+granularity_id: permission
+granularity_configuration:
+  permission: 'share canvas_page previews'

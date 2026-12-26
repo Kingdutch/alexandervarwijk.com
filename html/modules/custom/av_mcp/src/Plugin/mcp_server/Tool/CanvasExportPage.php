@@ -12,7 +12,6 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\mcp_server\Attribute\Tool;
 use Mcp\Server\ClientGateway;
-use Mcp\Server\Exception\ToolCallException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -73,11 +72,7 @@ final class CanvasExportPage extends ContentToolBase {
    * {@inheritdoc}
    */
   public function execute(array $arguments, ClientGateway $gateway): mixed {
-    $page = $this->entityTypeManager->getStorage(Page::ENTITY_TYPE_ID)->load($arguments['id'] ?? 0);
-    if (!$page instanceof Page) {
-      throw new ToolCallException(sprintf('No Canvas page found for "%s".', $arguments['id'] ?? ''));
-    }
-
+    $page = $this->loadCanvasPage($arguments['id'] ?? NULL);
     $auto_save = $this->autoSaveManager->getAutoSaveEntity($page);
     $draft = !$auto_save->isEmpty() && $auto_save->entity instanceof Page;
     if ($draft) {

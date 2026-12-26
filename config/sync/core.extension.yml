@@ -3,6 +3,7 @@ _core:
 module:
   av_contact: 0
   av_mcp: 0
+  av_preview: 0
   av_sitemap: 0
   block: 0
   block_content: 0
