@@ -17,6 +17,7 @@ dependencies:
     - taxonomy.vocabulary.talk_types
   module:
     - av_mcp
+    - av_preview
     - block
     - block_content
     - canvas
@@ -141,6 +142,7 @@ permissions:
   - 'schedule publishing of media'
   - 'schedule publishing of nodes'
   - 'schedule publishing of taxonomy_term'
+  - 'share canvas_page previews'
   - 'update any media'
   - 'update media'
   - 'use save and edit'

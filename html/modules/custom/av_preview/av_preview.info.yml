@@ -1,0 +1,7 @@
+name: AV Preview
+description: Secret links that show the current draft of a Canvas page to someone without an account.
+type: module
+package: Custom
+core_version_requirement: ^11 || ^12
+dependencies:
+  - canvas:canvas
